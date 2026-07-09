@@ -1,0 +1,43 @@
+{
+  "$schema_note": "문항 파이프라인 표준 v1. 필드 추가·변경 시 버전을 올리고(v2) 구버전을 보존한다.",
+  "session": {
+    "unit": "단원명",
+    "field": "해석학|대수|기하|확률과통계",
+    "grade": "고1|고2|고3",
+    "difficulty": "하|중하|중|중상|상",
+    "count": 3,
+    "item_type": "객관식 + 단답형 혼합"
+  },
+  "problems": [
+    {
+      "id": 1,
+      "type": "객관식|단답형|서술형",
+      "difficulty": "중",
+      "stem": "문제 본문 ($LaTeX$)",
+      "choices": ["① ...", "② ...", "③ ...", "④ ...", "⑤ ..."],
+      "answer": "정답",
+      "graph": {
+        "enabled": false,
+        "tool": "desmos|geogebra|tikz|matplotlib",
+        "type": "function_plot|sequence_plot|stat_plot|number_line|unit_circle|geometry",
+        "output": "도구별 입력값 또는 코드",
+        "functions": [],
+        "x_range": [-5, 5],
+        "y_range": [-5, 5],
+        "labels": [],
+        "title": ""
+      },
+      "solutions": [
+        {
+          "method": "풀이 방법명",
+          "steps": ["$수식$ 포함 단계1", "단계2"],
+          "conclusion": "최종 답",
+          "key_concept": "핵심 개념"
+        }
+      ],
+      "scoring": { "score": 4, "partial": [] },
+      "common_mistakes": ["오개념1", "오개념2"],
+      "concept_tags": ["태그1", "태그2"]
+    }
+  ]
+}
