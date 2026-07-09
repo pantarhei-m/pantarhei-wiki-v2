@@ -7,7 +7,7 @@ configuration:
   analytics:
     provider: plausible
   locale: ko-KR
-  baseUrl: yourid.github.io/pantarhei-wiki
+  baseUrl: pantarhei-m.github.io/pantarhei-wiki-v2
   ignorePatterns:
     - private
     - templates
