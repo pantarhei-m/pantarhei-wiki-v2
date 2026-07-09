@@ -7,7 +7,7 @@ configuration:
   analytics:
     provider: plausible
   locale: ko-KR
-  baseUrl: quartz.jzhao.xyz
+  baseUrl: yourid.github.io/pantarhei-wiki
   ignorePatterns:
     - private
     - templates

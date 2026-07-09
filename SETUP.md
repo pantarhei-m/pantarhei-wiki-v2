@@ -43,3 +43,12 @@ python3 content/_system/scripts/add_frontmatter.py content/10_수업 --apply  # 
 - draft 처리: `remove-draft` 활성(기본) = `draft: true`만 제외. 더 보수적으로 가려면
   `explicit-publish` 활성 = `publish: true`인 문서**만** 발행 (화이트리스트 방식)
 - `.obsidian`은 git에서 제외됨(기본) — 새 기기에서는 Obsidian 템플릿 폴더(`_system/templates`)만 한 번 지정
+
+## 자동화 파이프라인 (2026-07-09 추가, 전 항목 테스트 통과)
+- **발행 안전 게이트** `_system/scripts/publish_gate.py`: draft 미명시·개인정보 패턴·ignorePatterns 누락을 차단.
+  커밋 시 pre-commit 훅으로, 배포 시 CI(deploy.yml의 빌드 전 단계)로 **이중 자동 실행**된다.
+  새 기기에서 클론하면 `git config core.hooksPath .githooks` 1회 실행.
+- **문항 파이프라인** `_system/scripts/item_pipeline.py`: AI의 문항 JSON을 `validate`(스키마·풀이 2개·선택지 ①~⑤·
+  LaTeX 위끝아래끝 검사) 후 `render`로 볼트 문서 생성. `--exam`이면 해설 없는 시험지 판.
+- **이행 도구** `_system/scripts/add_frontmatter.py`: 구 볼트 문서 프론트매터 일괄 보강.
+- **비공개 원본 저장소**: 동봉된 `pantarhei-private` 스캐폴드를 GitHub **Private** 저장소로 푸시해 세특·성적 원본 보관.
