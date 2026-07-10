@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}} — 연수</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+@font-face {
+  font-family: 'GGNyeonche';
+  src: url('../../80-파이프라인/assets/fonts/GGNyeonche-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'GGNyeonche';
+  src: url('../../80-파이프라인/assets/fonts/GGNyeonche-Bold.woff2') format('woff2');
+  font-weight: 700;
+}
+
+:root {
+  --color-primary:   #1B3A6B;
+  --color-secondary: #2E86AB;
+  --color-accent:    #E84855;
+  --color-base:      #FAFAFA;
+  --color-text:      #1A1A2E;
+  --font-ko: 'GGNyeonche', 'Apple SD Gothic Neo', sans-serif;
+}
+
+.reveal {
+  font-family: var(--font-ko);
+  font-size: 32px;
+  color: var(--color-text);
+  background: var(--color-base);
+}
+.reveal .slides section { text-align: left; padding: 0 60px; }
+
+.reveal h1, .reveal h2, .reveal h3 {
+  font-family: var(--font-ko);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: none;
+  border-bottom: 3px solid var(--color-primary);
+  padding-bottom: 0.2em;
+  margin-bottom: 0.4em;
+}
+.reveal h1 { font-size: 1.5em; }
+.reveal h2 { font-size: 1.2em; }
+.reveal h3 { font-size: 1.0em; color: var(--color-secondary); border-color: var(--color-secondary); }
+
+/* 연수 전용 스타일 */
+.agenda-item {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin: 0.4em 0;
+  padding: 0.4em 0.6em;
+  border-radius: 6px;
+}
+.agenda-item .time {
+  background: var(--color-primary);
+  color: white;
+  padding: 0.2em 0.6em;
+  border-radius: 4px;
+  font-size: 0.8em;
+  white-space: nowrap;
+  font-family: 'Inter', sans-serif;
+}
+
+.highlight-box {
+  background: linear-gradient(135deg, rgba(27,58,107,0.08), rgba(46,134,171,0.08));
+  border-left: 5px solid var(--color-secondary);
+  padding: 0.6em 1em;
+  margin: 0.5em 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5em;
+  margin-top: 0.5em;
+}
+
+.katex { font-size: 1.0em; }
+.katex-display { margin: 0.6em 0; }
+
+.reveal ul { line-height: 1.6; }
+.reveal ul li::marker { color: var(--color-secondary); }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 표지 -->
+<section data-background-color="#1B3A6B">
+  <h1 style="color:#FAFAFA;border-color:#FAFAFA;font-size:1.8em;">{{TITLE}}</h1>
+  <p style="color:rgba(250,250,250,0.85);font-size:0.95em;">{{SUBTITLE}}</p>
+  <p style="color:rgba(250,250,250,0.7);font-size:0.75em;margin-top:2.5em;">
+    {{PRESENTER}} | {{DATE}} | {{VENUE}}
+  </p>
+</section>
+
+<!-- 목차 -->
+<section>
+  <h2>목차</h2>
+  <div class="agenda-item"><span class="time">{{TIME_1}}</span><span>{{TOPIC_1}}</span></div>
+  <div class="agenda-item"><span class="time">{{TIME_2}}</span><span>{{TOPIC_2}}</span></div>
+  <div class="agenda-item"><span class="time">{{TIME_3}}</span><span>{{TOPIC_3}}</span></div>
+  <div class="agenda-item"><span class="time">{{TIME_4}}</span><span>{{TOPIC_4}}</span></div>
+</section>
+
+<!-- 본문 슬라이드 (반복 사용) -->
+<section>
+  <h2>{{SECTION_TITLE}}</h2>
+  <div class="highlight-box">
+    {{KEY_POINT}}
+  </div>
+  <div class="two-column fragment">
+    <div>
+      <h3>현황</h3>
+      <ul>
+        <li>{{CURRENT_1}}</li>
+        <li>{{CURRENT_2}}</li>
+      </ul>
+    </div>
+    <div>
+      <h3>개선 방향</h3>
+      <ul>
+        <li>{{IMPROVE_1}}</li>
+        <li>{{IMPROVE_2}}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 정리 -->
+<section data-background-color="#1B3A6B">
+  <h2 style="color:#FAFAFA;border-color:#FAFAFA;">핵심 요약</h2>
+  <ul style="color:#FAFAFA;">
+    <li class="fragment">{{SUMMARY_1}}</li>
+    <li class="fragment">{{SUMMARY_2}}</li>
+    <li class="fragment">{{SUMMARY_3}}</li>
+  </ul>
+  <p class="fragment" style="color:rgba(250,250,250,0.7);font-size:0.75em;margin-top:2em;">
+    질문 및 토의
+  </p>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+<script>
+Reveal.initialize({
+  hash: true, width: 1920, height: 1080,
+  transition: 'slide', transitionSpeed: 'fast',
+  slideNumber: 'c/t',
+  pdfMaxPagesPerSlide: 1, pdfSeparateFragments: false
+});
+document.addEventListener("DOMContentLoaded", function() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

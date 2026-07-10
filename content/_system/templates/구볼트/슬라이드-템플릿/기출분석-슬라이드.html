@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}} — 기출 다중 풀이 분석</title>
+
+<!-- ════════════════════════════════════════════════════════════
+  기출분석 슬라이드 템플릿
+  - 스타일: 80-파이프라인/assets/css/pantarhei-exam-slides.css (공용)
+  - 애니메이션: 80-파이프라인/assets/js/pantarhei-anim.js (PA 모듈)
+  - 장면 정의: <덱이름>.scenes.js 를 별도 파일로 생성
+  - 수식: <span data-tex="..."></span> (PA.katexScan이 일괄 렌더)
+  - PDF: build_slides.py가 ?print-pdf로 변환 (애니메이션은 최종 상태 고정)
+  사용 예시: 수업과평가/슬라이드/수업과평가_해석학_기출다중풀이_20260612.html
+  ════════════════════════════════════════════════════════════ -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.9.1/distrib/jsxgraph.css">
+<link rel="stylesheet" href="../../80-파이프라인/assets/css/pantarhei-exam-slides.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ════════ 슬라이드 유형 1: 타이틀 ════════ -->
+<section id="s-title">
+  <div class="title-slide">
+    <div class="ts-left">
+      <div>
+        <div class="unit">{{DOMAIN}} · 기출분석</div>
+        <h1>{{TITLE_MULTILINE}}</h1>
+        <div class="bar"></div>
+      </div>
+      <div class="grade">{{EXAM_RANGE}}</div>
+    </div>
+    <div class="ts-right">
+      <div class="agenda-label">TODAY'S MAP</div>
+      <ul class="agenda-list">
+        <li><div class="num">1</div>{{AGENDA_1}}</li>
+        <li><div class="num">2</div>{{AGENDA_2}}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 슬라이드 유형 2: 문항 + 다중 경로 + 보드 ════════
+  좌: 문제(prob-box) → 경로 카드(path-row) → 풀이 단계(steps, fragment)
+  우: JSXGraph 보드(board-wrap) — 장면은 scenes.js에서 PA.scene으로 연결
+-->
+<section id="s-p1">
+  <div class="topbar">
+    <div class="breadcrumb"><span>{{DOMAIN}}</span><span class="sep">/</span><span>{{UNIT}}</span><span class="sep">/</span><span class="current">{{EXAM_LABEL}}</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★</div><div class="page-badge">2 / N</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>{{UNIT}}</div>
+      <h2>{{HEADLINE}}</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">PATHS</div>
+      <ul class="meta-list">
+        <li>경로 A — {{PATH_A_NAME}}</li>
+        <li>경로 B — {{PATH_B_NAME}}</li>
+      </ul>
+      <div class="section-label">PITFALL</div>
+      <ul class="meta-list"><li>{{PITFALL}}</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>{{ANSWER}}</p>
+        <div class="sub">{{ANSWER_NOTE}}</div></div>
+    </div>
+    <div class="content">
+      <div class="content-cols">
+        <div class="col-stack">
+          <div class="prob-box">
+            <div class="tag">PROBLEM — {{EXAM_LABEL}} [4점]</div>
+            <p>{{PROBLEM_BODY}} <span data-tex="{{TEX}}"></span></p>
+            <div class="cond-card">{{CONDITIONS}}</div>
+          </div>
+          <div class="path-row">
+            <div class="path-card best">
+              <div class="pc-name">A · {{PATH_A_NAME}}</div>
+              <div class="pc-idea">{{PATH_A_IDEA}}</div>
+              <div class="pc-meta"><span>{{PATH_A_STEPS}} steps</span><span>{{PATH_A_TAG}}</span></div>
+            </div>
+            <div class="path-card alt">
+              <div class="pc-name">B · {{PATH_B_NAME}}</div>
+              <div class="pc-idea">{{PATH_B_IDEA}}</div>
+              <div class="pc-meta"><span>{{PATH_B_TAG}}</span></div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step fragment"><div class="step-num">1</div><div class="step-inner">
+              <div class="step-title">{{STEP_1_TITLE}}</div>
+              <div class="step-body">{{STEP_1_BODY}}</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">2</div><div class="step-inner">
+              <div class="step-title">{{STEP_2_TITLE}}</div>
+              <div class="step-body">{{STEP_2_BODY}}</div></div></div>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-{{SCENE_ID}}" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">{{BOARD_CAPTION}}</div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">{{ANSWER}}</div>
+        <div class="method-tags"><div class="method-tag">경로 A · {{PATH_A_NAME}}</div><div class="method-tag">경로 B · {{PATH_B_NAME}}</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 슬라이드 유형 3: 전면 보드(쇼케이스 애니메이션) ════════ -->
+<section id="s-showcase">
+  <div class="topbar">
+    <div class="breadcrumb"><span>{{DOMAIN}}</span><span class="sep">/</span><span class="current">{{SHOWCASE_LABEL}}</span></div>
+    <div class="right-tags"><div class="diff-badge">INTERACTIVE</div><div class="page-badge">3 / N</div></div>
+  </div>
+  <div class="slide-body" style="grid-template-columns: 300px 1fr;">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>핵심 장면</div>
+      <h2>{{SHOWCASE_HEADLINE}}</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">OBSERVE</div>
+      <ul class="meta-list"><li>{{OBSERVE_1}}</li><li>{{OBSERVE_2}}</li></ul>
+    </div>
+    <div class="content" style="gap:10px;">
+      <div class="board-wrap" style="flex:1;">
+        <div id="jxg-{{SHOWCASE_SCENE_ID}}" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+        <div class="board-cap">{{SHOWCASE_CAPTION}}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 슬라이드 유형 4: 전략 표 / 정리 ════════ -->
+<section id="s-strategy">
+  <div class="topbar">
+    <div class="breadcrumb"><span>{{DOMAIN}}</span><span class="sep">/</span><span class="current">경로 선택 전략</span></div>
+    <div class="right-tags"><div class="diff-badge">STRATEGY</div><div class="page-badge">N / N</div></div>
+  </div>
+  <div class="summary-content">
+    <div class="sec-title">{{STRATEGY_TITLE}}</div>
+    <table class="matrix">
+      <tr><th>카테고리</th><th>1차 시도</th><th>검산·보조</th><th>판단 기준</th></tr>
+      <tr class="fragment"><td class="cat">{{CAT_1}}</td><td>{{FIRST_1}}</td><td>{{SECOND_1}}</td><td>{{RULE_1}}</td></tr>
+    </table>
+    <div class="next-bar">
+      <div class="next-label">NEXT</div>
+      <div class="next-text">{{NEXT_TEXT}}</div>
+    </div>
+  </div>
+</section>
+
+</div><!-- .slides -->
+</div><!-- .reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.9.1/distrib/jsxgraphcore.js"></script>
+<script src="../../80-파이프라인/assets/js/pantarhei-anim.js"></script>
+<!-- 장면 정의 파일: 덱과 같은 폴더에 <덱이름>.scenes.js 로 생성.
+     장면이 없으면 아래 한 줄로 대체:  <script>PA.init();</script> -->
+<script src="{{SCENES_JS}}"></script>
+</body>
+</html>

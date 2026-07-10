@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>해석학 모평 준킬러 변형 — 같은 구조, 다른 가면</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.9.1/distrib/jsxgraph.css">
+<link rel="stylesheet" href="../../80-파이프라인/assets/css/pantarhei-exam-slides.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ════════ S1. 타이틀 ════════ -->
+<section id="s-title">
+  <div class="title-slide">
+    <div class="ts-left">
+      <div>
+        <div class="unit">해석학 · 모평 준킬러</div>
+        <h1>같은 구조,<br>다른 가면</h1>
+        <div class="bar"></div>
+      </div>
+      <div class="grade">2022 · 2024학년도 6월·9월 모의평가</div>
+    </div>
+    <div class="ts-right">
+      <div class="agenda-label">TODAY'S MAP</div>
+      <ul class="agenda-list">
+        <li><div class="num">1</div>수능 킬러와 모평 준킬러의 구조 짝짓기</li>
+        <li><div class="num">2</div>정적분 정의함수 — 최소·절댓값 (2024·6월 20)</li>
+        <li><div class="num">3</div>정적분 정의함수 — 극값 개수 (2022·6월 20)</li>
+        <li><div class="num">4</div>정수 조건 — 구간 부호 (2024·6월 22)</li>
+        <li><div class="num">5</div>절댓값 함수의 미분가능성 (2022·9월 22)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S2. 구조 짝짓기 개관 ════════ -->
+<section id="s-map">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span class="current">구조 짝짓기</span></div>
+    <div class="right-tags"><div class="diff-badge">OVERVIEW</div><div class="page-badge">2 / 8</div></div>
+  </div>
+  <div class="summary-content">
+    <div class="sec-title">킬러는 구조를 재사용한다 — 모평 준킬러 ↔ 수능 킬러</div>
+    <div class="trend-grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="trend-card fragment">
+        <div class="tc-year">2024 · 6월 20</div><div class="tc-title">정적분+절댓값</div>
+        <div class="tc-body">$g=\int_0^x f$의 최소와 $|g|$ 최소를 두 방정식으로. 절댓값 조건 = 영점 조건.</div>
+        <div class="tc-ans">답 39 · 신규 카테고리</div>
+      </div>
+      <div class="trend-card fragment">
+        <div class="tc-year">2022 · 6월 20</div><div class="tc-title">정적분+극값 개수</div>
+        <div class="tc-body">$g'=f'\cdot A$ 인수분해, $A$ 단조. ↔ 2024수능 미적30(변곡) 전략 공유.</div>
+        <div class="tc-ans">답 8 · ↔ 미적30</div>
+      </div>
+      <div class="trend-card fragment">
+        <div class="tc-year">2024 · 6월 22</div><div class="tc-title">정수+구간 부호</div>
+        <div class="tc-body">할선 곱&lt;0 = 구간 내부 극점. ↔ 2024수능 22(정답 483)의 쌍둥이.</div>
+        <div class="tc-ans">답 380 · ↔ 수능22</div>
+      </div>
+      <div class="trend-card fragment">
+        <div class="tc-year">2022 · 9월 22</div><div class="tc-title">절댓값 미분</div>
+        <div class="tc-body">$D=2\,\mathrm{sgn}(f)f'$, 근에서 점프. 연속이 근 사슬을 강제. ↔ 2022수능22 연속 논리.</div>
+        <div class="tc-ans">답 108 · 신규 카테고리</div>
+      </div>
+    </div>
+    <div class="sec-title">변형 인식 — 보이는 신호 → 의심할 구조</div>
+    <table class="matrix">
+      <tr><th>보이는 신호</th><th>의심할 구조</th><th>1차 경로</th><th>정답</th></tr>
+      <tr><td>$\int_a^x\{\cdots\}^{2n}dt$ + "극값 개수"</td><td class="cat">$g'=f'\cdot A$, $A$ 단조</td><td>도함수 부호표</td><td class="hl">8</td></tr>
+      <tr><td>$\int_0^x f$ + 절댓값 부등식</td><td class="cat">$|g|$ 최소 $=0$ ⇒ 영점</td><td>두 조건 = 두 방정식</td><td class="hl">39</td></tr>
+      <tr><td>삼차 + 정수 매개변수 + 구간 조건</td><td class="cat">구간 내부 극점 카운트</td><td>할선 부호 = 극점</td><td class="hl">380</td></tr>
+      <tr><td>$\lim_{h\to0+}\frac{|f(x+h)|-|f(x-h)|}{h}$</td><td class="cat">$2\,\mathrm{sgn}(f)f'$, 근에서 점프</td><td>연속 ⇒ 근 사슬</td><td class="hl">108</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ════════ S3. 2024 6월 20 — 정적분+절댓값 ════════ -->
+<section id="s-q1">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span>정적분으로 정의된 함수</span><span class="sep">/</span><span class="current">2024 6월 20번</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★☆</div><div class="page-badge">3 / 8</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>정적분으로 정의된 함수</div>
+      <h2>최소와<br>절댓값,<br>두 방정식</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">CONDITIONS</div>
+      <ul class="meta-list">
+        <li>$f$ 최고차계수 1인 이차, $g(x)=\int_0^x f$</li>
+        <li>$x\ge1$: $g(x)\ge g(4)$</li>
+        <li>$x\ge1$: $|g(x)|\ge|g(3)|$</li>
+      </ul>
+      <div class="section-label">PITFALL</div>
+      <ul class="meta-list"><li>$|g(x)|\ge|g(3)|$를 "$g$의 최소가 $g(3)$"로 오독 — 실제는 "$|g|$ 최소 = 0 = $g(3)$"</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>39</p>
+        <div class="sub">f(x) = (x−4)(x−6/5)</div></div>
+    </div>
+    <div class="content">
+      <div class="content-cols">
+        <div class="col-stack">
+          <div class="prob-box">
+            <div class="tag">PROBLEM — 2024학년도 6월 모평 공통 20 [4점]</div>
+            <p>최고차항 계수 1인 이차함수 $f$에 대하여 $g(x)=\int_0^x f(t)\,dt$가 조건을 만족시킬 때 $f(9)$를 구하시오.</p>
+            <div class="cond-card">$x\ge1$인 모든 실수 $x$:&ensp;$g(x)\ge g(4)$ 이고 $|g(x)|\ge|g(3)|$</div>
+          </div>
+          <div class="path-row">
+            <div class="path-card best">
+              <div class="pc-name">A · 두 조건 = 두 방정식</div>
+              <div class="pc-idea">$g'=f$. 조건1 ⇒ $x=4$가 최소 ⇒ $f(4)=0$. 조건2 ⇒ $|g|$ 최소 $=0$ ⇒ <strong>$g(3)=0$</strong>.</div>
+              <div class="pc-meta"><span>방정식 2개</span><span>발상 직행</span></div>
+            </div>
+            <div class="path-card alt">
+              <div class="pc-name">B · g 그래프 개형</div>
+              <div class="pc-idea">$g$는 삼차. 골(극소)을 $x=4$에, 영점을 $x=3$에 박고 두 미정계수 결정.</div>
+              <div class="pc-meta"><span>시각적</span></div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step fragment"><div class="step-num">1</div><div class="step-inner">
+              <div class="step-title">조건1 → f(4)=0</div>
+              <div class="step-body">$x=4$가 $[1,\infty)$ 최소 ⇒ $g'(4)=f(4)=0$ ⇒ $f(x)=(x-4)(x-r),\ r<4$</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">2</div><div class="step-inner">
+              <div class="step-title">조건2 → g(3)=0</div>
+              <div class="step-body">$|g|$의 최솟값은 0이어야 하고 그 지점이 3 ⇒ $g(3)=\int_0^3 f=-9+\tfrac{15}{2}r=0$ ⇒ $r=\tfrac65$</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">3</div><div class="step-inner">
+              <div class="step-title">f(9) 계산</div>
+              <div class="step-body">$f(x)=(x-4)(x-\tfrac65)$ ⇒ $f(9)=5\cdot\tfrac{39}{5}=\boxed{39}$</div></div></div>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-q1" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">$g$(파랑)는 $x=4$에서 골이 최소, $x=3$에서 $x$축 통과 ⇒ $|g|$(주황) 최소 0</div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">39</div>
+        <div class="method-tags"><div class="method-tag">절댓값 조건 = 영점 조건</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S4. 2022 6월 20 — 정적분+극값 개수 ════════ -->
+<section id="s-q2">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span>정적분으로 정의된 함수</span><span class="sep">/</span><span class="current">2022 6월 20번 — 극값 개수</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★☆ INTERACTIVE</div><div class="page-badge">4 / 8</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>정적분으로 정의된 함수</div>
+      <h2>한 번의<br>인수분해가<br>전부다</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">KEY</div>
+      <ul class="meta-list">
+        <li>$g'(x)=f'(x)\cdot A(x)$</li>
+        <li>$A=\int_a^x\{f\}^4dt$ ⇒ $\{f\}^4\ge0$ ⇒ 단조</li>
+        <li>$A$의 유일한 부호변화점 = $a$</li>
+      </ul>
+      <div class="section-label">PITFALL</div>
+      <ul class="meta-list"><li>적분을 직접 전개 — $g'=f'\cdot A$ 상쇄를 놓치면 길을 잃는다</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>8</p>
+        <div class="sub">a = 3 또는 5 (공식해설 일치)</div></div>
+    </div>
+    <div class="content">
+      <div class="content-cols">
+        <div class="col-stack">
+          <div class="prob-box">
+            <div class="tag">PROBLEM — 2022학년도 6월 모평 공통 20 [4점]</div>
+            <p>$f(x)=x^3-12x^2+45x+3$, $g(x)=\int_a^x\{f(x)-f(t)\}\{f(t)\}^4dt$가 <strong>오직 하나의 극값</strong>을 갖도록 하는 모든 $a$의 합을 구하시오.</p>
+            <div class="cond-card">$f'(x)=3(x-3)(x-5)$ · 극점 후보 $x=3,5$</div>
+          </div>
+          <div class="path-row">
+            <div class="path-card best">
+              <div class="pc-name">A · 도함수 인수분해</div>
+              <div class="pc-idea">$g'=f'(x)\int_a^x\{f\}^4dt$. 부호변화 후보 $\{3,5,a\}$ 중 $a$가 $3$이나 $5$와 겹쳐야 변화가 1번 → 극값 1개.</div>
+              <div class="pc-meta"><span>상쇄가 열쇠</span></div>
+            </div>
+            <div class="path-card alt">
+              <div class="pc-name">B · 증감표 케이스</div>
+              <div class="pc-idea">$a$ 위치 5경우 부호표. $a=3$→$x=5$만, $a=5$→$x=3$만 극값.</div>
+              <div class="pc-meta"><span>공식 해설</span></div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step fragment"><div class="step-num">1</div><div class="step-inner">
+              <div class="step-title">상쇄</div>
+              <div class="step-body">$g'=f'A+f\{f\}^4-\{f\}^5=f'(x)\,A(x)$ — 뒤 두 항이 정확히 상쇄</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">2</div><div class="step-inner">
+              <div class="step-title">A는 단조</div>
+              <div class="step-body">$\{f\}^4\ge0$ ⇒ $A$ 증가, 부호 $=\mathrm{sgn}(x-a)$ — 부호변화점은 $a$ 하나</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">3</div><div class="step-inner">
+              <div class="step-title">겹침으로 1개</div>
+              <div class="step-body">$\{3,5,a\}$ 셋 다르면 극값 3개. $a=3$ 또는 $a=5$로 겹쳐야 1개 ⇒ 합 $\boxed{8}$</div></div></div>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-q2" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">$a$ 슬라이더 — 부호변화점 $\{3,5,a\}$와 극값 개수. $a=3,5$에서만 "1개"로 점등</div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">8</div>
+        <div class="method-tags"><div class="method-tag">↔ 2024수능 미적30 (변곡)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S5. 2024 6월 22 — 정수+구간 부호 (애니메이션) ════════ -->
+<section id="s-q3">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span>다항함수의 미분</span><span class="sep">/</span><span class="current">2024 6월 22번 — 구간 슬라이딩</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★ INTERACTIVE</div><div class="page-badge">5 / 8</div></div>
+  </div>
+  <div class="slide-body" style="grid-template-columns: 320px 1fr;">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>다항함수의 미분</div>
+      <h2>길이 3/2 창문이<br>극점을<br>품을 때</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">PROBLEM</div>
+      <ul class="meta-list">
+        <li>$f(x)=x^3-2ax^2$, 정수 $a\neq0$</li>
+        <li>할선 곱 $&lt;0$인 $x_1,x_2,x_3\in(k,k+\tfrac32)$ 존재</li>
+        <li>그런 정수 $k$의 곱 $=-12$ → $a$ → $f'(10)$</li>
+      </ul>
+      <div class="section-label">KEY</div>
+      <ul class="meta-list"><li>할선 두 개의 곱이 음 ⇔ 구간 내부에 $f$의 극점(방향 전환)</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>380</p>
+        <div class="sub">a = −2, 극점 0·−8/3, k∈{−1,−3,−4}</div></div>
+    </div>
+    <div class="content" style="gap:10px;">
+      <div class="prob-box compact">
+        <div class="tag">PROBLEM — 2024학년도 6월 모평 공통 22 [4점]</div>
+        <p>정수 $a\,(a\neq0)$에 대하여 $f(x)=x^3-2ax^2$이다. 다음 조건을 만족시키는 모든 정수 $k$의 값의 곱이 $-12$가 되도록 하는 $a$에 대하여 $f'(10)$의 값을 구하시오.<span class="cond-inline">$\left\{\dfrac{f(x_1)-f(x_2)}{x_1-x_2}\right\}\times\left\{\dfrac{f(x_2)-f(x_3)}{x_2-x_3}\right\}<0$ 을 만족시키는 세 실수 $x_1,x_2,x_3$이 열린구간 $\left(k,\,k+\tfrac32\right)$에 존재한다.</span></p>
+      </div>
+      <div class="board-wrap" style="flex:1;">
+        <div id="jxg-q3" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+        <div class="board-cap">$f(x)=x^3+4x^2$ ($a=-2$). 창문 $(k,k+\tfrac32)$가 극점 $0,-\tfrac83$을 <strong>내부</strong>에 품는 정수 $k$만 점등</div>
+      </div>
+      <div class="answer-bar" style="margin:0 -40px -20px;">
+        <div class="ans-label">VALID k</div>
+        <div class="ans-value" style="font-size:18px;">$k\in\{-4,-3,-1\}$ → 곱 $=-12$ ✓ → $f'(10)=300+80=380$</div>
+        <div class="method-tags"><div class="method-tag">↔ 2024수능 22 (483)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S6. 2022 9월 22 — 절댓값 미분 ════════ -->
+<section id="s-q4">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span>미분가능성</span><span class="sep">/</span><span class="current">2022 9월 22번 — 절댓값의 코너</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★</div><div class="page-badge">6 / 8</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>절댓값 함수의 미분</div>
+      <h2>코너의 점프를<br>영점으로<br>지운다</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">PROBLEM</div>
+      <ul class="meta-list">
+        <li>$g(x)=f(x-3)\cdot D(x)$</li>
+        <li>$D=\lim\limits_{h\to0+}\frac{|f(x+h)|-|f(x-h)|}{h}$</li>
+        <li>(가) $g$ 연속 · (나) $g=0$ 네 근, 합 7</li>
+      </ul>
+      <div class="section-label">PITFALL</div>
+      <ul class="meta-list"><li>근에서 $D=0$이지만 좌·우극한은 점프 — 둘을 혼동</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>108</p>
+        <div class="sub">f(x) = (x+1)²(x−2)</div></div>
+    </div>
+    <div class="content">
+      <div class="content-cols">
+        <div class="col-stack">
+          <div class="prob-box compact">
+            <div class="tag">PROBLEM — 2022학년도 9월 모평 공통 22 [4점]</div>
+            <p>최고차항의 계수가 1인 삼차함수 $f(x)$에 대하여 $g(x)=f(x-3)\times\displaystyle\lim_{h\to0+}\frac{|f(x+h)|-|f(x-h)|}{h}$가 (가) 실수 전체에서 연속이고, (나) $g(x)=0$이 서로 다른 네 실근 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$를 갖고 $\alpha_1+\alpha_2+\alpha_3+\alpha_4=7$ 을 만족시킨다. $f(5)$의 값을 구하시오.</p>
+          </div>
+          <div class="path-row">
+            <div class="path-card best">
+              <div class="pc-name">A · D(x)의 정체 규명</div>
+              <div class="pc-idea">$D=2\,\mathrm{sgn}(f)f'$ (근에서 0). 단순근 $c$에서 부호 점프 ⇒ 연속 위해 $f(c-3)=0$ ⇒ 근 사슬 ⇒ 이중근.</div>
+              <div class="pc-meta"><span>논리 직행</span></div>
+            </div>
+            <div class="path-card alt">
+              <div class="pc-name">B · |f| 코너 그래프</div>
+              <div class="pc-idea">$|f|$는 단순근에서 뾰족점, 이중근에서 매끄럽게 접함. 점프를 $f(x-3)$ 영점으로 상쇄.</div>
+              <div class="pc-meta"><span>시각적</span></div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step fragment"><div class="step-num">1</div><div class="step-inner">
+              <div class="step-title">D 규명</div>
+              <div class="step-body">$f\neq0$: $D=2\,\mathrm{sgn}(f(x))f'(x)$. 모든 근에서 $D=0$ (좌·우 상쇄)</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">2</div><div class="step-inner">
+              <div class="step-title">연속이 강제하는 사슬</div>
+              <div class="step-body">단순근 $c$에서 $D$ 점프 ⇒ $f(x-3)$이 $0$이어야 ⇒ $c-3$도 근 ⇒ $f=(x-p)^2(x-q),\ p=q-3$</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">3</div><div class="step-inner">
+              <div class="step-title">네 근의 합 7</div>
+              <div class="step-body">$g=0$ 근 $\{q-3,q-1,q,q+3\}$, 합 $4q-1=7$ ⇒ $q=2,\ p=-1$ ⇒ $f(5)=36\cdot3=\boxed{108}$</div></div></div>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-q4" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">$f$(파랑)·$|f|$(주황) — 단순근 $x=2$의 코너 vs 이중근 $x=-1$의 매끄러운 접점</div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">108</div>
+        <div class="method-tags"><div class="method-tag">↔ 2022수능 22 (연속 강제)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S7. 전략 종합 ════════ -->
+<section id="s-strategy">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span class="current">변형 대응 전략</span></div>
+    <div class="right-tags"><div class="diff-badge">STRATEGY</div><div class="page-badge">7 / 8</div></div>
+  </div>
+  <div class="summary-content">
+    <div class="sec-title">모평은 수능의 예고편 — 구조를 외워라</div>
+    <table class="matrix" style="font-size:15.5px;">
+      <tr><th>모평 준킬러</th><th>해독한 구조</th><th>수능에서의 재등장</th><th>정답</th></tr>
+      <tr class="fragment"><td>2024·6월 20</td><td class="cat">$|g|$ 최소 = 0 = 영점</td><td>절댓값 조건의 일반형</td><td class="hl">39</td></tr>
+      <tr class="fragment"><td>2022·6월 20</td><td class="cat">$g'=f'\cdot A$, $A$ 단조</td><td>2024수능 미적30 변곡 관통</td><td class="hl">8</td></tr>
+      <tr class="fragment"><td>2024·6월 22</td><td class="cat">할선 곱&lt;0 = 구간 내부 극점</td><td>2024수능 22 정수 부호곱 (483)</td><td class="hl">380</td></tr>
+      <tr class="fragment"><td>2022·9월 22</td><td class="cat">$\mathrm{sgn}(f)f'$ 점프 → 연속 강제</td><td>2022수능 22 좌·우극한 연속</td><td class="hl">108</td></tr>
+    </table>
+    <div class="next-bar">
+      <div class="next-label">PRINCIPLE</div>
+      <div class="next-text">발문의 "가면"을 벗기면 늘 같은 골격 — 신호 → 구조 → 1차 경로</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S8. 마무리 ════════ -->
+<section id="s-end" data-background-color="#F4F6FB">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span class="current">정리</span></div>
+    <div class="right-tags"><div class="page-badge">8 / 8</div></div>
+  </div>
+  <div class="summary-content">
+    <div class="sec-title">오늘 수업 정리</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; flex:1;">
+      <div class="trend-card" style="border-top-color:var(--primary);">
+        <div class="tc-year">01 · SIGNAL</div><div class="tc-title">발문이 곧 신호</div>
+        <div class="tc-body">$\int_a^x\{f\}^{2n}$, 절댓값 부등식, 정수 매개변수, $\lim_{h\to0+}$ — 각 신호가 정해진 구조를 가리킨다.</div>
+      </div>
+      <div class="trend-card" style="border-top-color:var(--secondary);">
+        <div class="tc-year">02 · FACTOR</div><div class="tc-title">먼저 인수분해</div>
+        <div class="tc-body">$g'=f'\cdot A$처럼 도함수를 곱의 꼴로 만들면 극값·부호가 한눈에. 적분을 전개하기 전에 구조를 본다.</div>
+      </div>
+      <div class="trend-card" style="border-top-color:var(--gold);">
+        <div class="tc-year">03 · CONTINUITY</div><div class="tc-title">연속이 식을 준다</div>
+        <div class="tc-body">코너·점프가 있는 함수에서 "연속" 조건은 방정식이다 — 점프를 죽이는 영점이 미정계수를 결정.</div>
+      </div>
+      <div class="trend-card" style="border-top-color:var(--accent);">
+        <div class="tc-year">04 · SOURCE</div><div class="tc-title">자료·검증</div>
+        <div class="tc-body">EBSi 원본·해설로 4문항 자력 풀이 후 정답 대조 완료. 분석: 개념위키/해석학/, 수능 짝: 해석학-수능-다중풀이-분석.</div>
+      </div>
+    </div>
+    <div class="next-bar">
+      <div class="next-label">SET</div>
+      <div class="next-text">수능 7문항 + 모평 4문항 = 해석학 킬러 구조 11종 완비</div>
+    </div>
+  </div>
+</section>
+
+</div><!-- .slides -->
+</div><!-- .reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.9.1/distrib/jsxgraphcore.js"></script>
+<script src="../../80-파이프라인/assets/js/pantarhei-anim.js"></script>
+<script src="./수업과평가_해석학_모평준킬러_20260614.scenes.js"></script>
+</body>
+</html>

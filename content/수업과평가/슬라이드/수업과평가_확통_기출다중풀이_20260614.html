@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>확률과통계 기출 다중 풀이 분석 — 2023~2026 수능</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.9.1/distrib/jsxgraph.css">
+<link rel="stylesheet" href="../../80-파이프라인/assets/css/pantarhei-exam-slides.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ════════ S1. 타이틀 ════════ -->
+<section id="s-title">
+  <div class="title-slide">
+    <div class="ts-left">
+      <div>
+        <div class="unit">확률과통계 · 기출분석</div>
+        <h1>수능 확통<br>다중 풀이<br>경로 분석</h1>
+        <div class="bar"></div>
+      </div>
+      <div class="grade">2023~2026학년도 · 확률과통계 선택</div>
+    </div>
+    <div class="ts-right">
+      <div class="agenda-label">TODAY'S MAP</div>
+      <ul class="agenda-list">
+        <li><div class="num">1</div>3대 카테고리 — 경우의 수·확률·통계</li>
+        <li><div class="num">2</div>중복조합 — 부등식 사슬과 배치 (2025·28, 2026·30)</li>
+        <li><div class="num">3</div>조건부확률 — 패리티 환원 (2023·29)</li>
+        <li><div class="num">4</div>통계 — 삼각형 pdf·정규분포 (2023·28, 2025·29)</li>
+        <li><div class="num">5</div>카테고리별 풀이 전략</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S2. 개관 ════════ -->
+<section id="s-map">
+  <div class="topbar">
+    <div class="breadcrumb"><span>확률과통계</span><span class="sep">/</span><span class="current">3대 카테고리</span></div>
+    <div class="right-tags"><div class="diff-badge">OVERVIEW</div><div class="page-badge">2 / 8</div></div>
+  </div>
+  <div class="summary-content">
+    <div class="sec-title">확통 킬러의 3대 카테고리</div>
+    <div class="trend-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="trend-card fragment">
+        <div class="tc-year">경우의 수</div><div class="tc-title">중복조합 · 배치</div>
+        <div class="tc-body">부등식 사슬 = 비감소 수열 = 중복조합. "이하" 배치는 강제 조건을 먼저 확정.</div>
+        <div class="tc-ans">2025·28 (171) · 2026·30 (262)</div>
+      </div>
+      <div class="trend-card fragment">
+        <div class="tc-year">확률</div><div class="tc-title">조건부확률 · 패리티</div>
+        <div class="tc-body">반복 시행은 패리티(홀짝)로 환원. 표본공간 분류로 검산.</div>
+        <div class="tc-ans">2023·29 (49)</div>
+      </div>
+      <div class="trend-card fragment">
+        <div class="tc-year">통계</div><div class="tc-title">pdf · 정규분포</div>
+        <div class="tc-body">확률 = 넓이. 정규분포는 대칭·표준화로 구간을 이어붙인다.</div>
+        <div class="tc-ans">2023·28 (7) · 2025·29 (25)</div>
+      </div>
+    </div>
+    <div class="sec-title">오늘의 5문항</div>
+    <table class="matrix">
+      <tr><th>#</th><th>시험</th><th>카테고리</th><th>핵심 도구</th><th>경로</th><th>정답</th></tr>
+      <tr><td>1</td><td>2025 수능 28</td><td class="cat">경우의 수</td><td>중복조합 + 조건 분해</td><td>끝점 고정 vs 완전열거</td><td class="hl">171</td></tr>
+      <tr><td>2</td><td>2026 수능 30</td><td class="cat">경우의 수</td><td>배치 + 이웃 제약</td><td>분할→배치 vs 블록</td><td class="hl">262</td></tr>
+      <tr><td>3</td><td>2023 수능 29</td><td class="cat">확률</td><td>조건부확률 + 패리티</td><td>패리티 환원 vs 분류</td><td class="hl">49</td></tr>
+      <tr><td>4</td><td>2023 수능 28</td><td class="cat">통계</td><td>연속확률변수 (삼각형)</td><td>넓이 방정식 vs 닮음</td><td class="hl">7</td></tr>
+      <tr><td>5</td><td>2025 수능 29</td><td class="cat">통계</td><td>정규분포 대칭·표준화</td><td>구간 이어붙이기</td><td class="hl">25</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ════════ S3. 2025수능28 — 중복조합 ════════ -->
+<section id="s-q1">
+  <div class="topbar">
+    <div class="breadcrumb"><span>확률과통계</span><span class="sep">/</span><span>경우의 수</span><span class="sep">/</span><span class="current">2025 수능 28번</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★☆</div><div class="page-badge">3 / 8</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>경우의 수 · 중복조합</div>
+      <h2>부등식 사슬은<br>비감소 수열,<br>곧 중복조합</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">CONDITIONS</div>
+      <ul class="meta-list">
+        <li>$f:X\to X$, $X=\{1,\dots,6\}$</li>
+        <li>(가) $f(1)f(6)\mid 6$</li>
+        <li>(나) $2f(1)\le f(2)\le\cdots\le f(5)\le 2f(6)$</li>
+      </ul>
+      <div class="section-label">PITFALL</div>
+      <ul class="meta-list"><li>상한은 $\min(2f(6),6)$ — 함숫값 6 이하 제약을 놓치면 과다 계산</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>171</p>
+        <div class="sub">유효 5쌍: 1+15+70+70+15</div></div>
+    </div>
+    <div class="content">
+      <div class="content-cols">
+        <div class="col-stack">
+          <div class="prob-box">
+            <div class="tag">PROBLEM — 2025학년도 수능 확통 28 [4점]</div>
+            <p>$f(1)\times f(6)$이 6의 약수이고 $2f(1)\le f(2)\le f(3)\le f(4)\le f(5)\le 2f(6)$인 함수 $f:X\to X$의 개수는?</p>
+            <div class="cond-card">$f(1)f(6)\in\{1,2,3,6\}$ ⇒ 끝점 쌍 9개 → 유효 5개</div>
+          </div>
+          <div class="path-row">
+            <div class="path-card best">
+              <div class="pc-name">A · 끝점 고정 → 중복조합</div>
+              <div class="pc-idea">(가)로 $(f(1),f(6))$ 9쌍. (나)는 구간 $[2f(1),\min(2f(6),6)]$의 비감소 4항 = $\binom{n+3}{4}$.</div>
+              <div class="pc-meta"><span>구조적</span></div>
+            </div>
+            <div class="path-card alt">
+              <div class="pc-name">B · 완전열거 검산</div>
+              <div class="pc-idea">9쌍을 모두 적고 사이값 개수 $n$ 직접 카운트. 무효 4쌍은 0.</div>
+              <div class="pc-meta"><span>검산용</span></div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step fragment"><div class="step-num">1</div><div class="step-inner">
+              <div class="step-title">끝점 쌍</div>
+              <div class="step-body">$f(1)f(6)\mid6$ ⇒ $(1,1),(1,2),(2,1),(1,3),(3,1),(1,6),(6,1),(2,3),(3,2)$ — 9쌍</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">2</div><div class="step-inner">
+              <div class="step-title">비감소 = 중복조합</div>
+              <div class="step-body">$f(2)\!\le\!\cdots\!\le\! f(5)$, 값 구간 크기 $n$ ⇒ $\binom{n+3}{4}$. 유효: $(1,1)1,(1,2)15,(1,3)70,(1,6)70,(2,3)15$</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">3</div><div class="step-inner">
+              <div class="step-title">합산</div>
+              <div class="step-body">$1+15+70+70+15=\boxed{171}$ (②)</div></div></div>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-q1" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">비감소 계단 $f(2)\le\cdots\le f(5)$가 띠 $[2f(1),\min(2f(6),6)]$ 안에서 움직인다</div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">171</div>
+        <div class="method-tags"><div class="method-tag">부등식 사슬 = 중복조합</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S4. 2026수능30 — 배치 (애니메이션) ════════ -->
+<section id="s-q2">
+  <div class="topbar">
+    <div class="breadcrumb"><span>확률과통계</span><span class="sep">/</span><span>경우의 수</span><span class="sep">/</span><span class="current">2026 수능 30번 — 주머니 배치</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★ INTERACTIVE</div><div class="page-badge">4 / 8</div></div>
+  </div>
+  <div class="slide-body" style="grid-template-columns: 330px 1fr;">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>경우의 수 · 배치</div>
+      <h2>2의 양옆은<br>비운다</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">PROBLEM</div>
+      <ul class="meta-list">
+        <li>주머니 10개 일렬, 공 8개, 각 ≤2</li>
+        <li>(가) 공 1개 주머니가 4개 또는 6개</li>
+        <li>(나) 공 2개 주머니의 이웃은 0</li>
+      </ul>
+      <div class="section-label">SPLIT</div>
+      <ul class="meta-list">
+        <li>$b=6\Rightarrow c=1,a=3$ → 112</li>
+        <li>$b=4\Rightarrow c=2,a=4$ → 150</li>
+      </ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>262</p>
+        <div class="sub">112 + 150</div></div>
+    </div>
+    <div class="content" style="gap:10px;">
+      <div class="prob-box compact">
+        <div class="tag">PROBLEM — 2026학년도 수능 확통 30 [4점]</div>
+        <p>비어 있는 주머니 10개가 일렬로 놓여 있고, 공 8개가 있다. 각 주머니에 들어 있는 공의 개수가 2 이하가 되도록 공을 주머니에 남김없이 나누어 넣을 때, 다음 조건을 만족시키는 경우의 수를 구하시오. (단, 공끼리는 서로 구별하지 않는다.)<span class="cond-inline">(가) 들어 있는 공의 개수가 1인 주머니는 4개 또는 6개이다. &nbsp;(나) 공의 개수가 2인 주머니와 이웃한 주머니에는 공이 들어 있지 않다.</span></p>
+      </div>
+      <div class="board-wrap" style="flex:1;">
+        <div id="jxg-q2" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+        <div class="board-cap">10칸 배치 예시 — <span style="color:#E84855;">2</span>의 양옆은 강제 <span style="color:#778;">0</span>, 나머지에 <span style="color:#2E86AB;">1</span> 채움. 두 경우 순환 시연</div>
+      </div>
+      <div class="answer-bar" style="margin:0 -40px -20px;">
+        <div class="ans-label">COUNT</div>
+        <div class="ans-value" style="font-size:17px;">$b{=}6$: $2\cdot28+8\cdot7=112$ &nbsp;·&nbsp; $b{=}4$: $60+90=150$ &nbsp;⇒&nbsp; $\boxed{262}$</div>
+        <div class="method-tags"><div class="method-tag">강제 0 선배치</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S5. 2023수능29 — 조건부확률 ════════ -->
+<section id="s-q3">
+  <div class="topbar">
+    <div class="breadcrumb"><span>확률과통계</span><span class="sep">/</span><span>확률</span><span class="sep">/</span><span class="current">2023 수능 29번 — 패리티</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★</div><div class="page-badge">5 / 8</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>확률 · 조건부확률</div>
+      <h2>보이는 합은<br>패리티가<br>전부다</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">SETUP</div>
+      <ul class="meta-list">
+        <li>카드 $k$: 뒤집힌 횟수 홀수 → 0, 짝수 → $k$</li>
+        <li>보이는 합 $=21-S$ ($S$=홀수번 뒤집힌 $k$ 합)</li>
+        <li>합 짝수 $\iff S$ 홀수</li>
+      </ul>
+      <div class="section-label">PITFALL</div>
+      <ul class="meta-list"><li>"둘 같음 $(a,a)$"은 $S$에 기여 안 함 — 1만 홀수면 $S$ 홀수</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>49</p>
+        <div class="sub">P = 13/36, p+q = 36+13</div></div>
+    </div>
+    <div class="content">
+      <div class="content-cols">
+        <div class="col-stack">
+          <div class="prob-box compact">
+            <div class="tag">PROBLEM — 2023학년도 수능 확통 29 [4점]</div>
+            <p>앞면에는 $1$부터 $6$까지의 자연수가, 뒷면에는 모두 $0$이 하나씩 적힌 카드 6장이 $k$번째 자리에 $k$가 보이도록 놓여 있다. 주사위를 던져 나온 눈이 $k$이면 $k$번째 카드를 한 번 뒤집는다. 이 시행을 <strong>3번</strong> 반복한 후 보이는 모든 수의 합이 <strong>짝수</strong>일 때, 주사위의 1의 눈이 한 번만 나왔을 확률이 $\tfrac qp$이다. $p+q$를 구하시오. (단, $p,q$는 서로소인 자연수)</p>
+          </div>
+          <div class="path-row">
+            <div class="path-card best">
+              <div class="pc-name">A · 패리티 환원</div>
+              <div class="pc-idea">$21$ 홀수 ⇒ 합 짝수 $\iff S$ 홀수. 분모 108, 분자(1이 한 번 ∧ $S$ 홀수) 39 → $\tfrac{13}{36}$.</div>
+              <div class="pc-meta"><span>구조적</span></div>
+            </div>
+            <div class="path-card alt">
+              <div class="pc-name">B · 표본공간 분류</div>
+              <div class="pc-idea">$6^3=216$을 1의 개수별로 분류해 직접 검산.</div>
+              <div class="pc-meta"><span>검산용</span></div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step fragment"><div class="step-num">1</div><div class="step-inner">
+              <div class="step-title">합 짝수 = S 홀수</div>
+              <div class="step-body">보이는 합 $=21-S$, $21$ 홀수 ⇒ 합 짝수 $\iff S$ 홀수</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">2</div><div class="step-inner">
+              <div class="step-title">분모</div>
+              <div class="step-body">$S$ 홀수: 셋 같음 3 + 둘 같음 45 + 셋 다름 60 $=108$ ⇒ $P(\text{합 짝수})=\tfrac12$</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">3</div><div class="step-inner">
+              <div class="step-title">분자 → 조건부</div>
+              <div class="step-body">1이 한 번 ∧ $S$ 홀수: 나머지 두 눈 $a{=}b$(5)+동패리티(8)=13, 위치 3 → 39. $\tfrac{39}{108}=\tfrac{13}{36}$ ⇒ $\boxed{49}$</div></div></div>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-q3" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">216개 표본공간의 분류 — 합 짝수(108) 중 "1이 한 번"(39)의 비율 = 조건부확률</div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">49</div>
+        <div class="method-tags"><div class="method-tag">패리티 환원</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S6. 2023수능28 — 삼각형 pdf ════════ -->
+<section id="s-q4">
+  <div class="topbar">
+    <div class="breadcrumb"><span>확률과통계</span><span class="sep">/</span><span>통계</span><span class="sep">/</span><span class="current">2023 수능 28번 — 삼각형 pdf</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★☆</div><div class="page-badge">6 / 8</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>통계 · 연속확률변수</div>
+      <h2>확률은<br>곧 넓이</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">CONDITIONS</div>
+      <ul class="meta-list">
+        <li>pdf: $(0,0)\to(b,c)\to(a,0)$</li>
+        <li>$\mathrm P(X\le b)-\mathrm P(X\ge b)=\tfrac14$</li>
+        <li>$\mathrm P(X\le\sqrt5)=\tfrac12$</li>
+      </ul>
+      <div class="section-label">PITFALL</div>
+      <ul class="meta-list"><li>$\sqrt5$이 정점 $b$의 좌/우 판정 먼저 ($\mathrm P(X\le b)=\tfrac58>\tfrac12$ ⇒ 좌측)</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>7</p>
+        <div class="sub">a=4, b=5/2, c=1/2</div></div>
+    </div>
+    <div class="content">
+      <div class="content-cols">
+        <div class="col-stack">
+          <div class="prob-box compact">
+            <div class="tag">PROBLEM — 2023학년도 수능 확통 28 [4점]</div>
+            <p>연속확률변수 $X$가 갖는 값의 범위는 $0\le X\le a$이고, $X$의 확률밀도함수의 그래프가 세 점 $(0,0),(b,c),(a,0)$을 잇는 삼각형이다. $\mathrm P(X\le b)-\mathrm P(X\ge b)=\tfrac14$, $\mathrm P(X\le\sqrt5)=\tfrac12$일 때, $a+b+c$의 값은? (단, $a,b,c$는 상수)</p>
+          </div>
+          <div class="path-row">
+            <div class="path-card best">
+              <div class="pc-name">A · 넓이 방정식</div>
+              <div class="pc-idea">$\tfrac12ac=1$, $\tfrac12bc=\tfrac58$, 좌측 직선으로 $\tfrac{5c}{2b}=\tfrac12$ ⇒ $c,b,a$ 결정.</div>
+              <div class="pc-meta"><span>직행</span></div>
+            </div>
+            <div class="path-card alt">
+              <div class="pc-name">B · 닮음비</div>
+              <div class="pc-idea">넓이비 = (길이비)²로 $b$를 먼저 구한다.</div>
+              <div class="pc-meta"><span>시각적</span></div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step fragment"><div class="step-num">1</div><div class="step-inner">
+              <div class="step-title">전체·좌측 넓이</div>
+              <div class="step-body">$\tfrac12ac=1\Rightarrow ac=2$; $\mathrm P(X\le b)=\tfrac58\Rightarrow\tfrac12bc=\tfrac58\Rightarrow bc=\tfrac54$</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">2</div><div class="step-inner">
+              <div class="step-title">√5 좌측 + 직선</div>
+              <div class="step-body">$\sqrt5\lt b$. $y=\tfrac cb x$ ⇒ $\tfrac12\cdot\sqrt5\cdot\tfrac cb\sqrt5=\tfrac{5c}{2b}=\tfrac12\Rightarrow b=5c$</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">3</div><div class="step-inner">
+              <div class="step-title">결정</div>
+              <div class="step-body">$bc=\tfrac54,b=5c\Rightarrow c=\tfrac12,b=\tfrac52,a=4$. $a+b+c=\boxed{7}$ (④)</div></div></div>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-q4" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">삼각형 pdf — 좌측 넓이 $\tfrac58$(파랑), $\sqrt5$까지 넓이 $\tfrac12$(주황)</div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">7</div>
+        <div class="method-tags"><div class="method-tag">확률 = 넓이</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S7. 2025수능29 — 정규분포 (애니메이션) ════════ -->
+<section id="s-q5">
+  <div class="topbar">
+    <div class="breadcrumb"><span>확률과통계</span><span class="sep">/</span><span>통계</span><span class="sep">/</span><span class="current">2025 수능 29번 — 두 정규곡선</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★ INTERACTIVE</div><div class="page-badge">7 / 8</div></div>
+  </div>
+  <div class="slide-body" style="grid-template-columns: 330px 1fr;">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>통계 · 정규분포</div>
+      <h2>두 구간이<br>이어붙어<br>하나가 된다</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">READ</div>
+      <ul class="meta-list">
+        <li>$\mathrm P(X\le x)=\mathrm P(X\ge40-x)$ ⇒ $m_1=20$</li>
+        <li>$\mathrm P(Y\le x)=\mathrm P(X\le x+10)$ ⇒ $m_2=10,\ \sigma_2=\sigma_1$</li>
+      </ul>
+      <div class="section-label">KEY</div>
+      <ul class="meta-list"><li>$[0,\tfrac5\sigma]+[\tfrac5\sigma,\tfrac{10}\sigma]=[0,\tfrac{10}\sigma]$ ⇒ $0.4772=\mathrm P(0\!\le\! Z\!\le\!2)$</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>25</p>
+        <div class="sub">m₁=20, σ=5 → 20+5</div></div>
+    </div>
+    <div class="content" style="gap:10px;">
+      <div class="prob-box compact">
+        <div class="tag">PROBLEM — 2025학년도 수능 확통 29 [4점]</div>
+        <p>정규분포 $\mathrm N(m_1,\sigma_1^2)$을 따르는 $X$와 정규분포 $\mathrm N(m_2,\sigma_2^2)$을 따르는 $Y$가 모든 실수 $x$에 대하여 $\mathrm P(X\le x)=\mathrm P(X\ge40-x)$이고 $\mathrm P(Y\le x)=\mathrm P(X\le x+10)$을 만족시킨다. $\mathrm P(15\le X\le20)+\mathrm P(15\le Y\le20)=0.4772$일 때 $m_1+\sigma_2$를 구하시오. (단, $\sigma_1,\sigma_2>0$, $\mathrm P(0\le Z\le2)=0.4772$)</p>
+      </div>
+      <div class="board-wrap" style="flex:1;">
+        <div id="jxg-q5" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+        <div class="board-cap">$X\sim\mathrm N(20,5^2)$(파랑)·$Y\sim\mathrm N(10,5^2)$(주황) — 두 음영 $[15,20]$이 표준화하면 연접 구간</div>
+      </div>
+      <div class="answer-bar" style="margin:0 -40px -20px;">
+        <div class="ans-label">SOLVE</div>
+        <div class="ans-value" style="font-size:17px;">$\mathrm P(0\le Z\le\tfrac{10}\sigma)=0.4772\Rightarrow\tfrac{10}\sigma=2\Rightarrow\sigma=5\Rightarrow m_1+\sigma_2=\boxed{25}$</div>
+        <div class="method-tags"><div class="method-tag">구간 이어붙이기</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S8. 전략·정리 ════════ -->
+<section id="s-end" data-background-color="#F4F6FB">
+  <div class="topbar">
+    <div class="breadcrumb"><span>확률과통계</span><span class="sep">/</span><span class="current">전략 · 정리</span></div>
+    <div class="right-tags"><div class="page-badge">8 / 8</div></div>
+  </div>
+  <div class="summary-content">
+    <div class="sec-title">카테고리별 1차 도구</div>
+    <table class="matrix" style="font-size:15.5px;">
+      <tr><th>카테고리</th><th>신호</th><th>1차 도구</th><th>대표</th></tr>
+      <tr class="fragment"><td class="cat">경우의 수</td><td>부등식 사슬 / "이하" 배치</td><td>중복조합 · 강제 0 선배치</td><td class="hl">171 · 262</td></tr>
+      <tr class="fragment"><td class="cat">확률</td><td>반복 시행 + 조건부</td><td>패리티 환원 · 표본공간 분류</td><td class="hl">49</td></tr>
+      <tr class="fragment"><td class="cat">통계</td><td>pdf 그래프 / 정규 대칭</td><td>넓이 방정식 · 표준화 이어붙이기</td><td class="hl">7 · 25</td></tr>
+    </table>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; flex:1; margin-top:6px;">
+      <div class="trend-card" style="border-top-color:var(--secondary);">
+        <div class="tc-year">PRINCIPLE</div><div class="tc-title">확률은 넓이, 경우의 수는 구조</div>
+        <div class="tc-body">통계는 그래프 넓이로, 경우의 수는 조건을 먼저 확정해 자유도를 줄인 뒤 중복조합으로.</div>
+      </div>
+      <div class="trend-card" style="border-top-color:var(--accent);">
+        <div class="tc-year">SOURCE</div><div class="tc-title">자료·검증</div>
+        <div class="tc-body">EBSi 원본·해설로 5문항 자력 풀이 후 정답 대조 완료. 분석: 개념위키/확률과통계/.</div>
+      </div>
+    </div>
+    <div class="next-bar">
+      <div class="next-label">SET</div>
+      <div class="next-text">해석학 11 + 확통 5 — 영역별 기출분석 체계 확장 중</div>
+    </div>
+  </div>
+</section>
+
+</div><!-- .slides -->
+</div><!-- .reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.9.1/distrib/jsxgraphcore.js"></script>
+<script src="../../80-파이프라인/assets/js/pantarhei-anim.js"></script>
+<script src="./수업과평가_확통_기출다중풀이_20260614.scenes.js"></script>
+</body>
+</html>

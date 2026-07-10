@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기하 기출 다중 풀이 분석 — 2023~2026 수능</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.9.1/distrib/jsxgraph.css">
+<link rel="stylesheet" href="../../80-파이프라인/assets/css/pantarhei-exam-slides.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ════════ S1. 타이틀 ════════ -->
+<section id="s-title">
+  <div class="title-slide">
+    <div class="ts-left">
+      <div>
+        <div class="unit">기하 · 기출분석</div>
+        <h1>수능 기하<br>다중 풀이<br>경로 분석</h1>
+        <div class="bar"></div>
+      </div>
+      <div class="grade">2023~2026학년도 · 기하 선택</div>
+    </div>
+    <div class="ts-right">
+      <div class="agenda-label">TODAY'S MAP</div>
+      <ul class="agenda-list">
+        <li><div class="num">1</div>3대 카테고리 — 이차곡선·평면벡터·공간</li>
+        <li><div class="num">2</div>이차곡선 — 정의로 환원 (2024·27, 2023·28, 2026·29)</li>
+        <li><div class="num">3</div>평면벡터 — 합으로 접기 (2024·30)</li>
+        <li><div class="num">4</div>공간 — 정사영 = 넓이×cosθ (2023·30)</li>
+        <li><div class="num">5</div>카테고리별 풀이 전략</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S2. 개관 ════════ -->
+<section id="s-map">
+  <div class="topbar">
+    <div class="breadcrumb"><span>기하</span><span class="sep">/</span><span class="current">3대 카테고리</span></div>
+    <div class="right-tags"><div class="diff-badge">OVERVIEW</div><div class="page-badge">2 / 8</div></div>
+  </div>
+  <div class="summary-content">
+    <div class="sec-title">기하 킬러의 3대 카테고리</div>
+    <div class="trend-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="trend-card fragment">
+        <div class="tc-year">이차곡선</div><div class="tc-title">정의로 환원</div>
+        <div class="tc-body">초점거리·준선거리·점근선을 거리로 바꿔라. 근과 계수가 마무리.</div>
+        <div class="tc-ans">2024·27 (108√2) · 2023·28 (9/4) · 2026·29 (360)</div>
+      </div>
+      <div class="trend-card fragment">
+        <div class="tc-year">평면벡터</div><div class="tc-title">합으로 접기</div>
+        <div class="tc-body">벡터 합을 한 식으로 접으면 방향만 남는다. 평행이동은 넓이 불변.</div>
+        <div class="tc-ans">2024·30 (147)</div>
+      </div>
+      <div class="trend-card fragment">
+        <div class="tc-year">공간</div><div class="tc-title">정사영 · 단면</div>
+        <div class="tc-body">3D는 단면(현)으로 평면화. 정사영 넓이 = 원넓이 × cosθ.</div>
+        <div class="tc-ans">2023·30 (24)</div>
+      </div>
+    </div>
+    <div class="sec-title">오늘의 5문항</div>
+    <table class="matrix">
+      <tr><th>#</th><th>시험</th><th>카테고리</th><th>핵심 도구</th><th>경로</th><th>정답</th></tr>
+      <tr><td>1</td><td>2024 수능 27</td><td class="cat">이차곡선</td><td>포물선 정의 (초점=준선거리)</td><td>정의+근과계수 vs 초점거리</td><td class="hl">108√2</td></tr>
+      <tr><td>2</td><td>2023 수능 28</td><td class="cat">이차곡선</td><td>쌍곡선 점근선 평행</td><td>일차 소거 vs 닮음</td><td class="hl">9/4</td></tr>
+      <tr><td>3</td><td>2026 수능 29</td><td class="cat">이차곡선</td><td>포물선·타원 정의 결합</td><td>정의·대칭 vs 좌표</td><td class="hl">360</td></tr>
+      <tr><td>4</td><td>2024 수능 30</td><td class="cat">평면벡터</td><td>단위벡터 합·평행이동</td><td>합 접기 vs 좌표 최대화</td><td class="hl">147</td></tr>
+      <tr><td>5</td><td>2023 수능 30</td><td class="cat">공간도형·벡터</td><td>정사영 = 넓이×cosθ</td><td>단면+공식 vs 닮음</td><td class="hl">24</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ════════ S3. 2024수능27 — 포물선 정의 (애니메이션) ════════ -->
+<section id="s-q1">
+  <div class="topbar">
+    <div class="breadcrumb"><span>기하</span><span class="sep">/</span><span>이차곡선</span><span class="sep">/</span><span class="current">2024 수능 27번 — 포물선</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★☆ INTERACTIVE</div><div class="page-badge">3 / 8</div></div>
+  </div>
+  <div class="slide-body" style="grid-template-columns: 320px 1fr;">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>이차곡선 · 포물선</div>
+      <h2>준선거리는<br>곧 초점거리</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">SETUP</div>
+      <ul class="meta-list">
+        <li>$y^2=8x$ ⇒ $F(2,0)$, 준선 $x=-2$</li>
+        <li>$A=(2t^2,4t)$, $B=(-2,4t)$</li>
+        <li>$\overline{BC}=\overline{CD}$ ⇒ $C$는 중점</li>
+      </ul>
+      <div class="section-label">KEY</div>
+      <ul class="meta-list"><li>초점거리 $=x+2$ — $\overline{CF}=x_C+2$, $\overline{DF}=x_D+2$</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>108√2</p>
+        <div class="sub">t²=8, AB=18, 높이 12√2</div></div>
+    </div>
+    <div class="content" style="gap:10px;">
+      <div class="prob-box compact">
+        <div class="tag">PROBLEM — 2024학년도 수능 기하 27 [3점]</div>
+        <p>초점이 $F$인 포물선 $y^2=8x$ 위의 한 점 $A$에서 포물선의 준선에 내린 수선의 발을 $B$라 하고, 직선 $BF$와 포물선이 만나는 두 점을 각각 $C,D$라 하자. $\overline{BC}=\overline{CD}$일 때, 삼각형 $ABD$의 넓이는? (단, $\overline{CF}<\overline{DF}$이고, 점 $A$는 원점이 아니다.)</p>
+      </div>
+      <div class="board-wrap" style="flex:1;">
+        <div id="jxg-q1" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+        <div class="board-cap">포물선·초점 $F$·준선 — $A$에서 준선 수선발 $B$, 직선 $BF$의 두 교점 $C,D$ ($C$ 중점)</div>
+      </div>
+      <div class="answer-bar" style="margin:0 -40px -20px;">
+        <div class="ans-label">SOLVE</div>
+        <div class="ans-value" style="font-size:17px;">$x_C{=}1, x_D{=}4, t^2{=}8$ ⇒ $\triangle ABD=\tfrac12\cdot18\cdot12\sqrt2=\boxed{108\sqrt2}$</div>
+        <div class="method-tags"><div class="method-tag">정의 + 근과 계수</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S4. 2023수능28 — 쌍곡선 점근선 (애니메이션) ════════ -->
+<section id="s-q2">
+  <div class="topbar">
+    <div class="breadcrumb"><span>기하</span><span class="sep">/</span><span>이차곡선</span><span class="sep">/</span><span class="current">2023 수능 28번 — 쌍곡선</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★☆ INTERACTIVE</div><div class="page-badge">4 / 8</div></div>
+  </div>
+  <div class="slide-body" style="grid-template-columns: 320px 1fr;">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>이차곡선 · 쌍곡선</div>
+      <h2>점근선과<br>평행하면<br>한 점</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">CONDITIONS</div>
+      <ul class="meta-list">
+        <li>$A(0,h)$, 직선 $AF$ ∥ 점근선 ⇒ $h=\tfrac{bc}{a}$</li>
+        <li>$\overline{AP}:\overline{PP'}=5:6$, $\overline{PF}=1$</li>
+      </ul>
+      <div class="section-label">KEY</div>
+      <ul class="meta-list"><li>점근선 평행선은 쌍곡선과 <strong>한 점</strong>에서 만남 ⇒ 이차항 소거</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>9/4</p>
+        <div class="sub">a=9/8, 주축 2a</div></div>
+    </div>
+    <div class="content" style="gap:10px;">
+      <div class="prob-box compact">
+        <div class="tag">PROBLEM — 2023학년도 수능 기하 28 [4점]</div>
+        <p>두 초점이 $F(c,0),\,F'(-c,0)\,(c>0)$인 쌍곡선 $C$와 $y$축 위의 점 $A$가 있다. 쌍곡선 $C$가 선분 $AF$와 만나는 점을 $P$, 선분 $AF'$과 만나는 점을 $P'$이라 하자. 직선 $AF$는 쌍곡선 $C$의 한 점근선과 평행하고 $\overline{AP}:\overline{PP'}=5:6$, $\overline{PF}=1$일 때, 쌍곡선 $C$의 주축의 길이는?</p>
+      </div>
+      <div class="board-wrap" style="flex:1;">
+        <div id="jxg-q2" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+        <div class="board-cap">쌍곡선·점근선(점선)·$A(0,h)$ — $AF$가 점근선과 평행해 $P$ 한 점, $P'$는 $y$축 대칭</div>
+      </div>
+      <div class="answer-bar" style="margin:0 -40px -20px;">
+        <div class="ans-label">SOLVE</div>
+        <div class="ans-value" style="font-size:16px;">$b^2{=}2a$, $c{:}2a{=}5{:}6$, $c^2{=}a^2{+}b^2$ ⇒ $a{=}\tfrac98$ ⇒ $2a=\boxed{\tfrac94}$</div>
+        <div class="method-tags"><div class="method-tag">점근선 평행 → 일차 소거</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S5. 2026수능29 — 포물선+타원 ════════ -->
+<section id="s-q3">
+  <div class="topbar">
+    <div class="breadcrumb"><span>기하</span><span class="sep">/</span><span>이차곡선</span><span class="sep">/</span><span class="current">2026 수능 29번 — 포물선·타원 결합</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★</div><div class="page-badge">5 / 8</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>이차곡선 · 결합</div>
+      <h2>두 정의가<br>한 그림에서<br>만난다</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">CONDITIONS</div>
+      <ul class="meta-list">
+        <li>포물선 $F(p,0)$, 준선 $x=-p$, 수선발 $H$</li>
+        <li>$F,A,H$ 지나는 타원, 양수 초점 $B$</li>
+        <li>$\triangle AHB$ 둘레 $p{+}27$, 넓이 $2p{+}12$</li>
+      </ul>
+      <div class="section-label">PITFALL</div>
+      <ul class="meta-list"><li>$\overline{BA}+\overline{HB}=2a$ (좌·우 초점거리 대칭)를 못 보면 미지수 폭증</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>360</p>
+        <div class="sub">p=9, s=1, k²=4·9·10</div></div>
+    </div>
+    <div class="content">
+      <div class="content-cols">
+        <div class="col-stack">
+          <div class="prob-box compact">
+            <div class="tag">PROBLEM — 2026학년도 수능 기하 29 [4점]</div>
+            <p>초점이 $F(p,0)\,(p>0)$이고 준선이 $x=-p$인 포물선 위의 점 중 제1사분면에 있는 점 $A$에서 포물선의 준선에 내린 수선의 발을 $H$라 하고, 두 초점이 $x$축 위에 있고 세 점 $F,A,H$를 지나는 타원의 $x$좌표가 양수인 초점을 $B$라 하자. 삼각형 $AHB$의 둘레의 길이가 $p+27$, 넓이가 $2p+12$일 때, 선분 $HF$의 길이를 $k$라 하자. $k^2$의 값을 구하시오.</p>
+          </div>
+          <div class="path-row">
+            <div class="path-card best">
+              <div class="pc-name">A · 두 정의 + 타원 대칭</div>
+              <div class="pc-idea">$\overline{AH}=\overline{AF}$(포물선). $A,H$ 같은 $y$ ⇒ 타원 중심 대칭, $F$는 꼭짓점 ⇒ $2a=3p-s$.</div>
+              <div class="pc-meta"><span>정의 결합</span></div>
+            </div>
+            <div class="path-card alt">
+              <div class="pc-name">B · 좌표 직접</div>
+              <div class="pc-idea">타원 식에 $F,A,H$ 대입해 $b^2$까지. 계산 많지만 정의 없이 진행.</div>
+              <div class="pc-meta"><span>대안</span></div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step fragment"><div class="step-num">1</div><div class="step-inner">
+              <div class="step-title">길이 환원</div>
+              <div class="step-body">$A=(s,2\sqrt{ps}),H=(-p,2\sqrt{ps})$ ⇒ $\overline{AH}=s+p$, $\overline{HF}=2\sqrt{p(p+s)}$, $k^2=4p(p+s)$</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">2</div><div class="step-inner">
+              <div class="step-title">둘레 → p</div>
+              <div class="step-body">$\overline{BA}+\overline{HB}=2a=3p-s$, 둘레 $(s+p)+(3p-s)=p+27$ ⇒ $p=9$</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">3</div><div class="step-inner">
+              <div class="step-title">넓이 → s → k²</div>
+              <div class="step-body">$(s+9)\cdot3\sqrt s=30$ ⇒ $s=1$ ⇒ $k^2=4\cdot9\cdot10=\boxed{360}$</div></div></div>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-q3" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">포물선·준선·타원($F,A,H$ 통과)·초점 $B$ — $p{=}9,s{=}1$ 확정 그림</div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">360</div>
+        <div class="method-tags"><div class="method-tag">포물선·타원 정의 결합</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S6. 2024수능30 — 평면벡터 (애니메이션) ════════ -->
+<section id="s-q4">
+  <div class="topbar">
+    <div class="breadcrumb"><span>기하</span><span class="sep">/</span><span>평면벡터</span><span class="sep">/</span><span class="current">2024 수능 30번 — 단위벡터 합</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★ INTERACTIVE</div><div class="page-badge">6 / 8</div></div>
+  </div>
+  <div class="slide-body" style="grid-template-columns: 330px 1fr;">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>평면벡터</div>
+      <h2>합으로 접으면<br>방향만 남는다</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">PROBLEM</div>
+      <ul class="meta-list">
+        <li>정삼각형 $ABC$(변 4), $D,E,F$는 $1{:}3$ 내분</li>
+        <li>(가) $|\overrightarrow{DP}|{=}|\overrightarrow{EQ}|{=}|\overrightarrow{FR}|{=}1$</li>
+        <li>(나) $\overrightarrow{AX}=\overrightarrow{PB}+\overrightarrow{QC}+\overrightarrow{RA}$</li>
+      </ul>
+      <div class="section-label">KEY</div>
+      <ul class="meta-list"><li>$\overrightarrow{AX}=-(\text{단위벡터 합})$ ⇒ 최대는 정렬, $\triangle PQR\cong\triangle DEF$</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>147</p>
+        <div class="sub">S=7√3/4, 16S²=147</div></div>
+    </div>
+    <div class="content" style="gap:10px;">
+      <div class="prob-box compact">
+        <div class="tag">PROBLEM — 2024학년도 수능 기하 30 [4점]</div>
+        <p>좌표평면에 한 변의 길이가 4인 정삼각형 $ABC$가 있다. 선분 $AB,\,BC,\,CA$를 각각 $1:3$으로 내분하는 점을 $D,\,E,\,F$라 하자. 네 점 $P,Q,R,X$가 (가) $|\overrightarrow{DP}|=|\overrightarrow{EQ}|=|\overrightarrow{FR}|=1$, (나) $\overrightarrow{AX}=\overrightarrow{PB}+\overrightarrow{QC}+\overrightarrow{RA}$ 를 만족시킨다. $|\overrightarrow{AX}|$의 값이 최대일 때, 삼각형 $PQR$의 넓이를 $S$라 하자. $16S^2$의 값을 구하시오.</p>
+      </div>
+      <div class="board-wrap" style="flex:1;">
+        <div id="jxg-q4" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+        <div class="board-cap">$P,Q,R$는 반지름 1 원 위 — 세 단위벡터가 같은 방향일 때 $\triangle PQR$는 $\triangle DEF$의 평행이동</div>
+      </div>
+      <div class="answer-bar" style="margin:0 -40px -20px;">
+        <div class="ans-label">SOLVE</div>
+        <div class="ans-value" style="font-size:17px;">$S=\triangle DEF=\tfrac{7\sqrt3}{4}$ ⇒ $16S^2=\boxed{147}$</div>
+        <div class="method-tags"><div class="method-tag">평행이동 불변</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S7. 2023수능30 — 공간 정사영 (단면 애니메이션) ════════ -->
+<section id="s-q5">
+  <div class="topbar">
+    <div class="breadcrumb"><span>기하</span><span class="sep">/</span><span>공간도형·벡터</span><span class="sep">/</span><span class="current">2023 수능 30번 — 정사영</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★ INTERACTIVE</div><div class="page-badge">7 / 8</div></div>
+  </div>
+  <div class="slide-body" style="grid-template-columns: 330px 1fr;">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>공간 · 정사영</div>
+      <h2>3D를 단면으로<br>평면화한다</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">PROBLEM</div>
+      <ul class="meta-list">
+        <li>정사면체, $\triangle BCD$ 외심 중심 구 $S$(반지름 6)</li>
+        <li>$\overline{AB},\overline{AC},\overline{AD}$와의 교점 $P,Q,R$</li>
+        <li>$P$ 접평면 $\alpha$ 위 정사영 넓이 $k$</li>
+      </ul>
+      <div class="section-label">KEY</div>
+      <ul class="meta-list"><li>정사영 넓이 $=$ 원넓이 $\times\cos\theta$ ($\theta=$ 두 평면 사잇각)</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>24</p>
+        <div class="sub">3√3 × 2√2/3 = 2√6, k²=24</div></div>
+    </div>
+    <div class="content" style="gap:10px;">
+      <div class="prob-box compact">
+        <div class="tag">PROBLEM — 2023학년도 수능 기하 30 [4점]</div>
+        <p>좌표공간에 정사면체 $ABCD$가 있다. 정삼각형 $BCD$의 외심을 중심으로 하고 점 $B$를 지나는 구를 $S$라 하자. 구 $S$와 선분 $AB,\,AC,\,AD$가 만나는 점 중 각각 $B,\,C,\,D$가 아닌 점을 $P,\,Q,\,R$라 하고, 점 $P$에서 구 $S$에 접하는 평면을 $\alpha$라 하자. 구 $S$의 반지름의 길이가 6일 때, 삼각형 $PQR$의 평면 $\alpha$ 위로의 정사영의 넓이는 $k$이다. $k^2$의 값을 구하시오.</p>
+      </div>
+      <div class="board-wrap" style="flex:1;">
+        <div id="jxg-q5" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+        <div class="board-cap">$ABF$ 단면 — 구·현 $AB$, $P$는 $A$에서 $\tfrac13$($t{=}\tfrac13$). $\alpha\perp\overrightarrow{OP}$, $\cos\theta=\tfrac{2\sqrt2}{3}$</div>
+      </div>
+      <div class="answer-bar" style="margin:0 -40px -20px;">
+        <div class="ans-label">SOLVE</div>
+        <div class="ans-value" style="font-size:17px;">$\triangle PQR=3\sqrt3$, $\cos\theta=\tfrac{2\sqrt2}{3}$ ⇒ $k=2\sqrt6$ ⇒ $k^2=\boxed{24}$</div>
+        <div class="method-tags"><div class="method-tag">단면 + 넓이×cosθ</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S8. 전략·정리 ════════ -->
+<section id="s-end" data-background-color="#F4F6FB">
+  <div class="topbar">
+    <div class="breadcrumb"><span>기하</span><span class="sep">/</span><span class="current">전략 · 정리</span></div>
+    <div class="right-tags"><div class="page-badge">8 / 8</div></div>
+  </div>
+  <div class="summary-content">
+    <div class="sec-title">카테고리별 1차 도구</div>
+    <table class="matrix" style="font-size:15.5px;">
+      <tr><th>카테고리</th><th>신호</th><th>1차 도구</th><th>대표</th></tr>
+      <tr class="fragment"><td class="cat">이차곡선</td><td>초점·준선·점근선</td><td>정의(거리)로 환원 · 근과 계수</td><td class="hl">108√2 · 9/4 · 360</td></tr>
+      <tr class="fragment"><td class="cat">평면벡터</td><td>단위벡터 / 위치벡터 합</td><td>합으로 접기 · 평행이동 불변</td><td class="hl">147</td></tr>
+      <tr class="fragment"><td class="cat">공간도형·벡터</td><td>정사영 / 단면</td><td>단면(현)으로 평면화 · 넓이×cosθ</td><td class="hl">24</td></tr>
+    </table>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; flex:1; margin-top:6px;">
+      <div class="trend-card" style="border-top-color:var(--secondary);">
+        <div class="tc-year">PRINCIPLE</div><div class="tc-title">기하는 그림 + 정의</div>
+        <div class="tc-body">이차곡선은 정의로 거리를 바꾸고, 벡터는 합으로 접고, 공간은 단면으로 평면화 — 모두 "복잡함을 한 장의 그림으로".</div>
+      </div>
+      <div class="trend-card" style="border-top-color:var(--accent);">
+        <div class="tc-year">SOURCE</div><div class="tc-title">자료·검증</div>
+        <div class="tc-body">EBSi 원본·해설로 5문항 자력 풀이 후 정답 대조 완료. 분석: 개념위키/기하/.</div>
+      </div>
+    </div>
+    <div class="next-bar">
+      <div class="next-label">SET</div>
+      <div class="next-text">해석학 11 + 확통 5 + 기하 5 — 선택과목 3종 기출분석 체계 완비</div>
+    </div>
+  </div>
+</section>
+
+</div><!-- .slides -->
+</div><!-- .reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.9.1/distrib/jsxgraphcore.js"></script>
+<script src="../../80-파이프라인/assets/js/pantarhei-anim.js"></script>
+<script src="./수업과평가_기하_기출다중풀이_20260614.scenes.js"></script>
+</body>
+</html>

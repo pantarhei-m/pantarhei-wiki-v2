@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>해석학 기출 다중 풀이 분석 — 2022~2026 수능</title>
+
+<!-- Reveal.js -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<!-- KaTeX -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<!-- JSXGraph -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.9.1/distrib/jsxgraph.css">
+
+<link rel="stylesheet" href="../../80-파이프라인/assets/css/pantarhei-exam-slides.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ════════ S1. 타이틀 ════════ -->
+<section id="s-title">
+  <div class="title-slide">
+    <div class="ts-left">
+      <div>
+        <div class="unit">해석학 · 기출분석</div>
+        <h1>수능 해석학<br>다중 풀이<br>경로 분석</h1>
+        <div class="bar"></div>
+      </div>
+      <div class="grade">2022~2026학년도 · 6월·9월·수능 5개년</div>
+    </div>
+    <div class="ts-right">
+      <div class="agenda-label">TODAY'S MAP</div>
+      <ul class="agenda-list">
+        <li><div class="num">1</div>5개년 해석학 출제 경향과 킬러 위치 이동</li>
+        <li><div class="num">2</div>함수의 극한 — 근의 사상 논리 (2025 · 21)</li>
+        <li><div class="num">3</div>미분 추론 3부작 — 22번의 진화 (2022~2024)</li>
+        <li><div class="num">4</div>미적분 선택 — 급수 · 변곡점 · 역함수 적분</li>
+        <li><div class="num">5</div>카테고리별 풀이 경로 선택 전략</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S2. 경향 개관 ════════ -->
+<section id="s-trend">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span class="current">5개년 출제 경향</span></div>
+    <div class="right-tags"><div class="diff-badge">OVERVIEW</div><div class="page-badge">2 / 13</div></div>
+  </div>
+  <div class="summary-content">
+    <div class="sec-title">해석학 킬러 문항의 이동 — 학년도별 헤드라인</div>
+    <div class="trend-grid">
+      <div class="trend-card fragment">
+        <div class="tc-year">2022</div><div class="tc-title">22번 — 역대급 g(t)</div>
+        <div class="tc-body">좌·우극한 합 조건으로 도함수 근 간격을 추론. 정답률 약 3%의 전설.</div>
+        <div class="tc-ans">#22 답 9 · 미적30 답 143</div>
+      </div>
+      <div class="trend-card fragment">
+        <div class="tc-year">2023</div><div class="tc-title">평균값 정리 명시</div>
+        <div class="tc-body">함수방정식형 22번. 공식 해설이 MVT를 직접 호출한 드문 해.</div>
+        <div class="tc-ans">#22 답 13</div>
+      </div>
+      <div class="trend-card fragment">
+        <div class="tc-year">2024</div><div class="tc-title">킬러 배제 속 483</div>
+        <div class="tc-body">정수 조건 추론형 22번. 계산은 적고 논리 부담은 최대.</div>
+        <div class="tc-ans">#22 답 483 · 미적30 답 125</div>
+      </div>
+      <div class="trend-card fragment">
+        <div class="tc-year">2025</div><div class="tc-title">킬러가 21번으로</div>
+        <div class="tc-body">극한 존재 조건이 최고난도. 22번은 수열(대수학)로 이탈.</div>
+        <div class="tc-ans">#21 답 16</div>
+      </div>
+      <div class="trend-card fragment">
+        <div class="tc-year">2026</div><div class="tc-title">극한·미분계수 복합</div>
+        <div class="tc-body">21번 구간별 함수 + 극한 조건. 22번은 지수·로그 자리 유지.</div>
+        <div class="tc-ans">#21 답 65</div>
+      </div>
+    </div>
+    <div class="sec-title">오늘의 7문항</div>
+    <table class="matrix">
+      <tr><th>#</th><th>시험</th><th>카테고리</th><th>핵심 구조</th><th>경로</th><th>정답</th></tr>
+      <tr><td>1</td><td>2025 수능 21</td><td class="cat">함수의 극한</td><td>극한 존재 ⇒ 다항함수 결정</td><td>구조 논리 vs 케이스</td><td class="hl">16</td></tr>
+      <tr><td>2</td><td>2022 수능 22</td><td class="cat">다항함수 미분</td><td>근 개수 함수 g(t)</td><td>창문 시각화 vs 대칭성</td><td class="hl">9</td></tr>
+      <tr><td>3</td><td>2023 수능 22</td><td class="cat">다항함수 미분</td><td>함수방정식 + MVT</td><td>항등식 vs MVT 해석</td><td class="hl">13</td></tr>
+      <tr><td>4</td><td>2024 수능 22</td><td class="cat">다항함수 미분</td><td>정수 부호 조건</td><td>최대정수 논법 vs 격자</td><td class="hl">483</td></tr>
+      <tr><td>5</td><td>2024 미적분 29</td><td class="cat">수열의 극한·급수</td><td>등비급수 곱 조건</td><td>공비 방정식 vs 부분급수</td><td class="hl">162</td></tr>
+      <tr><td>6</td><td>2024 미적분 30</td><td class="cat">여러 가지 미분법</td><td>접선 관통 ⇔ 변곡</td><td>변곡 원리 vs 복원</td><td class="hl">125</td></tr>
+      <tr><td>7</td><td>2022 미적분 30</td><td class="cat">여러 가지 적분법</td><td>역함수 정적분</td><td>넓이 대칭 vs 부분적분</td><td class="hl">143</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ════════ S3. 문항1 — 2025 수능 21 ════════ -->
+<section id="s-p1">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span>함수의 극한</span><span class="sep">/</span><span class="current">2025 수능 21번</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★</div><div class="page-badge">3 / 13</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>함수의 극한과 연속</div>
+      <h2>극한의 존재가<br>함수를<br>결정한다</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">PATHS</div>
+      <ul class="meta-list">
+        <li>경로 A — 근의 사상 논리 (3단계)</li>
+        <li>경로 B — 실근 개수 케이스 (5단계)</li>
+        <li>공통 마무리 — 판별식 + 정수 조건</li>
+      </ul>
+      <div class="section-label">PITFALL</div>
+      <ul class="meta-list"><li>c = 4 (중근) 포함시키는 실수<br>— f(−3) ≠ 0 모순 검증 필수</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>16</p>
+        <div class="sub">f(x) = (x+1)(x²+3x+4)</div></div>
+    </div>
+    <div class="content">
+      <div class="content-cols">
+        <div class="col-stack">
+          <div class="prob-box">
+            <div class="tag">PROBLEM — 2025학년도 수능 공통 21 [4점]</div>
+            <p><span data-tex="f(x)=x^3+ax^2+bx+4"></span>가 조건을 만족시키도록 하는 두 <strong>정수</strong> <span data-tex="a,\,b"></span>에 대하여 <span data-tex="f(1)"></span>의 최댓값은?</p>
+            <div class="cond-card">모든 실수 <span data-tex="\alpha"></span>에 대하여 <span data-tex="\displaystyle\lim_{x\to\alpha}\frac{f(2x+1)}{f(x)}"></span>의 값이 존재한다.</div>
+          </div>
+          <div class="path-row">
+            <div class="path-card best">
+              <div class="pc-name">A · 근의 사상 논리</div>
+              <div class="pc-idea">분모의 근 <span data-tex="\alpha"></span>는 분자의 근 — 즉 <span data-tex="T(\alpha)=2\alpha+1"></span>도 근. 반복하면 근이 무한히 필요 → 고정점 <span data-tex="\alpha=-1"></span>만 생존.</div>
+              <div class="pc-meta"><span>3 steps</span><span>발상 1회</span><span>검산 쉬움</span></div>
+            </div>
+            <div class="path-card alt">
+              <div class="pc-name">B · 실근 개수 케이스</div>
+              <div class="pc-idea">실근 3·2·1개 케이스를 "가장 큰 근의 최대성"으로 차례로 소거. 기계적이지만 누락 위험.</div>
+              <div class="pc-meta"><span>5 steps</span><span>교과서식</span><span>시간 +50%</span></div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step fragment"><div class="step-num">1</div><div class="step-inner">
+              <div class="step-title">근의 전파</div>
+              <div class="step-body"><span data-tex="f(\alpha)=0"></span>이면 극한 존재를 위해 <span data-tex="f(2\alpha+1)=0"></span> — 근이 근을 낳는다.</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">2</div><div class="step-inner">
+              <div class="step-title">고정점만 생존</div>
+              <div class="step-body"><span data-tex="\alpha\neq-1"></span>이면 <span data-tex="|\alpha_n+1|=2^n|\alpha+1|\to\infty"></span> — 서로 다른 근 무한 개 모순. 유일 실근 <span data-tex="x=-1"></span>.</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">3</div><div class="step-inner">
+              <div class="step-title">판별식 마무리</div>
+              <div class="step-body"><span data-tex="f(x)=(x+1)(x^2+cx+4),\ c^2<16,\ c\in\mathbb{Z}"></span> ⇒ <span data-tex="c\le3"></span>, <span data-tex="f(1)=2(5+c)\le 16"></span></div></div></div>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-map" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">근의 사상 <span data-tex="T(\alpha)=2\alpha+1"></span> — 고정점 −1을 제외한 모든 근은 발산한다</div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">16</div>
+        <div class="method-tags"><div class="method-tag">경로 A · 구조 논리</div><div class="method-tag">경로 B · 케이스 분류</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S4. 문항2 — 2022 수능 22 문제 제시 ════════ -->
+<section id="s-p2a">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span>다항함수의 미분</span><span class="sep">/</span><span class="current">2022 수능 22번 ①</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★ 정답률 3%</div><div class="page-badge">4 / 13</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>다항함수의 미분</div>
+      <h2>근 개수 함수<br>g(t)의 해부</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">PATHS</div>
+      <ul class="meta-list">
+        <li>경로 A — g(t) 계단 그래프 구성</li>
+        <li>경로 B — 비에타·적분 대칭 마무리</li>
+        <li>경로 C — 전 과정 그래프 직관</li>
+      </ul>
+      <div class="section-label">WHY LEGENDARY</div>
+      <ul class="meta-list">
+        <li>조건 (가)가 "창문 경계의 좌·우극한"이라는 낯선 언어로 쓰임</li>
+        <li>(나)는 함숫값과 정의역을 오가는 자기참조</li>
+      </ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>9</p>
+        <div class="sub">f(x) = ½x³ − 3x² + 9⁄2x − 1</div></div>
+    </div>
+    <div class="content">
+      <div class="prob-box">
+        <div class="tag">PROBLEM — 2022학년도 수능 공통 22 [4점]</div>
+        <p>최고차항의 계수가 <span data-tex="\tfrac12"></span>인 삼차함수 <span data-tex="f(x)"></span>와 실수 <span data-tex="t"></span>에 대하여, 방정식 <span data-tex="f'(x)=0"></span>이 닫힌구간 <span data-tex="[t,\,t+2]"></span>에서 갖는 실근의 개수를 <span data-tex="g(t)"></span>라 하자. <span data-tex="f(5)"></span>의 값은?</p>
+        <div class="cond-card">
+          (가) 모든 실수 <span data-tex="a"></span>에 대하여 <span data-tex="\displaystyle\lim_{t\to a+}g(t)+\lim_{t\to a-}g(t)\le 2"></span><br>
+          (나) <span data-tex="g(f(1))=g(f(4))=2,\quad g(f(0))=1"></span>
+        </div>
+      </div>
+      <div class="path-row">
+        <div class="path-card best">
+          <div class="pc-name">A · 창문 시각화</div>
+          <div class="pc-idea">길이 2의 창문 <span data-tex="[t,t+2]"></span>가 <span data-tex="f'"></span>의 두 근을 쓸고 가는 계단함수로 <span data-tex="g"></span>를 재구성 → (가) ⇔ <strong>근 간격 = 2</strong></div>
+          <div class="pc-meta"><span>발상의 관문</span><span>다음 슬라이드</span></div>
+        </div>
+        <div class="path-card alt">
+          <div class="pc-name">B · 대칭성 마무리</div>
+          <div class="pc-idea"><span data-tex="f(1)=f(4)=\alpha"></span> ⇒ 세 근의 합 <span data-tex="=3(\alpha+1)"></span> (비에타) 또는 <span data-tex="\int_1^4 f'\,dx=0"></span> ⇒ <span data-tex="\alpha\in\{1,2\}"></span></div>
+          <div class="pc-meta"><span>계산 2줄</span><span>α=2 탈락 검증</span></div>
+        </div>
+        <div class="path-card alt3">
+          <div class="pc-name">C · 그래프 직관</div>
+          <div class="pc-idea">수평선 <span data-tex="y=\alpha"></span>와 교점 <span data-tex="x=1,4"></span>를 그림으로. 빠르지만 <span data-tex="f(0)"></span> 검증 누락이 최다 오답 원인.</div>
+          <div class="pc-meta"><span>속도 ↑</span><span>위험 ↑</span></div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">KEY TRANSLATION</div>
+        <div class="ans-value" style="font-size:17px;">(가) "창문 경계에서 동시 출입" ⇒ β − α = 2,&nbsp;&nbsp;(나) f(1) = f(4) = α</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S5. 문항2 — 창문 슬라이딩 애니메이션 ════════ -->
+<section id="s-p2b">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span>다항함수의 미분</span><span class="sep">/</span><span class="current">2022 수능 22번 ② — g(t) 실시간 추적</span></div>
+    <div class="right-tags"><div class="diff-badge">INTERACTIVE</div><div class="page-badge">5 / 13</div></div>
+  </div>
+  <div class="slide-body" style="grid-template-columns: 300px 1fr;">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>경로 A 핵심 장면</div>
+      <h2>창문이<br>근을 쓸고<br>지나간다</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">OBSERVE</div>
+      <ul class="meta-list">
+        <li>창문 <span style="color:#E8A838;">[t, t+2]</span>에 근이 몇 개 들어있는가 = g(t)</li>
+        <li>근 간격이 정확히 2 → g = 2는 <strong>한 점</strong>에서만</li>
+        <li>경계에서 좌극한+우극한 합이 2를 넘지 않는다</li>
+      </ul>
+      <div class="section-label">CONTROL</div>
+      <ul class="meta-list"><li>슬라이더로 t를 직접 끌어보세요</li></ul>
+      <div class="ans-box" style="background:rgba(46,134,171,.14); border-color:rgba(46,134,171,.35);">
+        <div class="key-label" style="color:var(--secondary);">f'(x) = 0 의 근</div>
+        <p style="font-size:18px;">x = 1, x = 3</p>
+        <div class="sub">간격 β − α = 2 (조건 (가)의 귀결)</div>
+      </div>
+    </div>
+    <div class="content" style="gap:10px;">
+      <div class="board-wrap" style="flex:1.15;">
+        <div id="jxg-win-top" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+        <div class="board-cap">y = f(x) 와 임계점 — 창문 <span data-tex="[t,\,t+2]"></span> (금색 띠) 안의 근이 점등된다</div>
+      </div>
+      <div class="board-wrap" style="flex:1;">
+        <div id="jxg-win-bot" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+        <div class="board-cap">g(t) 계단 그래프 — 고립점 (1, 2)가 조건 (나)의 열쇠</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S6. 문항2 — 마무리 ════════ -->
+<section id="s-p2c">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span>다항함수의 미분</span><span class="sep">/</span><span class="current">2022 수능 22번 ③ — 두 케이스의 운명</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★</div><div class="page-badge">6 / 13</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>경로 B · 마무리</div>
+      <h2>α = 1 만<br>살아남는다</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">CHECKPOINT</div>
+      <ul class="meta-list">
+        <li><span data-tex="g(t)=2 \iff t=\alpha"></span> (한 점)</li>
+        <li>(나) ⇒ <span data-tex="f(1)=f(4)=\alpha"></span></li>
+        <li><span data-tex="g(f(0))=1"></span> ⇒ <span data-tex="f(0)\in[\alpha-2,\alpha+2],\ f(0)\neq\alpha"></span></li>
+      </ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>f(5) = 9</p>
+        <div class="sub">최다 오답: α = 2 케이스 미탈락</div></div>
+    </div>
+    <div class="content">
+      <div class="content-cols" style="grid-template-columns: 560px 1fr;">
+        <div class="steps" style="justify-content:center;">
+          <div class="step fragment"><div class="step-num">4</div><div class="step-inner">
+            <div class="step-title">적분 대칭으로 α 후보</div>
+            <div class="step-body"><span data-tex="f(1)=f(4)\Rightarrow\int_1^4 f'(x)\,dx=0"></span> — <span data-tex="f'=\tfrac32(x-\alpha)(x-\alpha-2)"></span> 대입 → <span data-tex="\alpha=1\ \text{또는}\ 2"></span></div></div></div>
+          <div class="step-line fragment"></div>
+          <div class="step fragment"><div class="step-num">5</div><div class="step-inner">
+            <div class="step-title">α = 2 처형</div>
+            <div class="step-body"><span data-tex="\alpha=2:\ f(x)=\tfrac12x^3-\tfrac92x^2+12x-6"></span> ⇒ <span data-tex="f(0)=-6\notin[0,4]"></span> — 조건 (나) 위반 ✗</div></div></div>
+          <div class="step-line fragment"></div>
+          <div class="step fragment"><div class="step-num">6</div><div class="step-inner">
+            <div class="step-title">α = 1 확정 · 답</div>
+            <div class="step-body"><span data-tex="f(x)=\tfrac12x^3-3x^2+\tfrac92x-1"></span>, <span data-tex="f(0)=-1\in[-1,1)"></span> ✓ ⇒ <span data-tex="f(5)=\boxed{9}"></span></div></div></div>
+          <div style="margin-top:14px;" class="fragment"><span class="flash-badge">✗ α = 2 — f(0) = −6 창문 밖</span>&nbsp;<span class="ok-badge">✓ α = 1 — f(0) = −1 창문 안</span></div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-case" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">두 후보의 그래프 — 수평선 y = α 와 f(0)의 위치가 운명을 가른다</div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">9</div>
+        <div class="method-tags"><div class="method-tag">창문 시각화 → 대칭성 → 케이스 처형</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S7. 문항3 — 2023 수능 22 ════════ -->
+<section id="s-p3">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span>다항함수의 미분</span><span class="sep">/</span><span class="current">2023 수능 22번 — 평균값 정리</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★</div><div class="page-badge">7 / 13</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>다항함수의 미분</div>
+      <h2>현의 기울기,<br>접선의<br>기울기</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">CONDITIONS</div>
+      <ul class="meta-list">
+        <li>(가) <span data-tex="f(x)=f(1)+(x-1)f'(g(x))"></span></li>
+        <li>(나) <span data-tex="g"></span> 연속, 최솟값 <span data-tex="\tfrac52"></span></li>
+        <li>(다) <span data-tex="f(0)=-3,\ f(g(1))=6"></span></li>
+      </ul>
+      <div class="section-label">PITFALL</div>
+      <ul class="meta-list"><li><span data-tex="g(1)=1"></span>로 두는 실수 — 최솟값 5/2 위반. 정답은 축대칭점 <span data-tex="g(1)=3"></span></li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>13</p>
+        <div class="sub">f(x) = x³ − 6x² + 12x − 3</div></div>
+    </div>
+    <div class="content">
+      <div class="content-cols">
+        <div class="col-stack">
+          <div class="prob-box compact">
+            <div class="tag">PROBLEM — 2023학년도 수능 공통 22 [4점]</div>
+            <p>최고차항의 계수가 1인 삼차함수 $f(x)$와 실수 전체에서 연속인 함수 $g(x)$가 (가) 모든 실수 $x$에서 $f(x)=f(1)+(x-1)f'(g(x))$, (나) $g(x)$의 최솟값은 $\tfrac52$, (다) $f(0)=-3,\ f(g(1))=6$ 을 만족시킨다. $f(4)$의 값을 구하시오.</p>
+          </div>
+          <div class="path-row">
+            <div class="path-card best">
+              <div class="pc-name">A · 몫함수 항등식</div>
+              <div class="pc-idea"><span data-tex="f'(g(x))=\frac{f(x)-f(1)}{x-1}=Q(x)"></span> — 우변은 <strong>이차식</strong>. 최솟값끼리 대응시키면 <span data-tex="p^2+18p+72=0"></span></div>
+              <div class="pc-meta"><span>대수 직행</span><span>답안 빠름</span></div>
+            </div>
+            <div class="path-card alt">
+              <div class="pc-name">B · MVT 해석 (공식 해설)</div>
+              <div class="pc-idea">우변 = 두 점을 잇는 <strong>현의 기울기</strong>. g(x)가 평균값 정리의 c를 명시적으로 제공 — 기하적 의미가 드러남</div>
+              <div class="pc-meta"><span>수업용 ★</span><span>개념 통합</span></div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step fragment"><div class="step-num">1</div><div class="step-inner">
+              <div class="step-title">몫함수 = 이차식</div>
+              <div class="step-body"><span data-tex="Q(x)=x^2+(1+p)x+(1+p+q)"></span> (단 <span data-tex="f=x^3+px^2+qx+r"></span>)</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">2</div><div class="step-inner">
+              <div class="step-title">최솟값 대응</div>
+              <div class="step-body"><span data-tex="\min Q=f'\!\left(\tfrac52\right)"></span> ⇒ <span data-tex="p=-6"></span> (축 조건으로 <span data-tex="-12"></span> 탈락) ⇒ <span data-tex="f'(y)=3(y-2)^2"></span></div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">3</div><div class="step-inner">
+              <div class="step-title">대칭점 + (다)</div>
+              <div class="step-body"><span data-tex="f'(g(1))=f'(1)"></span>이고 <span data-tex="g(1)\ge\tfrac52"></span> ⇒ <span data-tex="g(1)=3"></span>; <span data-tex="f(3)=6"></span> ⇒ <span data-tex="q=12"></span> ⇒ <span data-tex="f(4)=\boxed{13}"></span></div></div></div>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-mvt" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">움직이는 점 x의 현(점선)과 g(x)에서의 접선(실선) — 기울기가 항상 일치한다</div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">13</div>
+        <div class="method-tags"><div class="method-tag">경로 A · 항등식</div><div class="method-tag">경로 B · 평균값 정리</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S8. 문항4 — 2024 수능 22 ════════ -->
+<section id="s-p4">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span>다항함수의 미분</span><span class="sep">/</span><span class="current">2024 수능 22번 — 정수 격자</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★</div><div class="page-badge">8 / 13</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>다항함수의 미분</div>
+      <h2>음의 영역을<br>정수 사이에<br>가둬라</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">CONDITIONS</div>
+      <ul class="meta-list">
+        <li><span data-tex="f(k-1)f(k+1)<0"></span>인 정수 <span data-tex="k"></span> 없음</li>
+        <li><span data-tex="f'\!\left(-\tfrac14\right)=-\tfrac14,\ f'\!\left(\tfrac14\right)<0"></span></li>
+      </ul>
+      <div class="section-label">PITFALL</div>
+      <ul class="meta-list"><li>등식 <span data-tex="f'(-\tfrac14)=-\tfrac14"></span>를 부등호로 약화시켜 버리는 실수 — s를 결정하는 유일한 정보</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>483</p>
+        <div class="sub">f(x) = x(x−1)(x+5/8)</div></div>
+    </div>
+    <div class="content">
+      <div class="content-cols">
+        <div class="col-stack">
+          <div class="prob-box compact">
+            <div class="tag">PROBLEM — 2024학년도 수능 공통 22 [4점]</div>
+            <p>최고차항의 계수가 1인 삼차함수 $f(x)$가 (가) $f(k-1)f(k+1)<0$을 만족시키는 정수 $k$는 존재하지 않고, (나) $f'\!\left(-\tfrac14\right)=-\tfrac14$, $f'\!\left(\tfrac14\right)<0$ 을 만족시킨다. $f(8)$의 값을 구하시오.</p>
+          </div>
+          <div class="path-row">
+            <div class="path-card alt">
+              <div class="pc-name">A · 최대 정수 논법 (공식)</div>
+              <div class="pc-idea"><span data-tex="f(m)<0"></span>인 최대 정수 m → <span data-tex="f(m+2)=0"></span> 강제. 케이스를 엄밀히 소거하지만 분기가 많다.</div>
+              <div class="pc-meta"><span>엄밀</span><span>분기 5+</span></div>
+            </div>
+            <div class="path-card best">
+              <div class="pc-name">B · 부호 수열 시각화</div>
+              <div class="pc-idea">"두 칸 건너 부호 교체 금지" → 음의 골짜기가 <strong>정수 근 2개 사이에 갇힌 그림</strong>이 즉시 나온다. 반례 검증으로 보강.</div>
+              <div class="pc-meta"><span>그림 1장</span><span>후보 2개</span></div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step fragment"><div class="step-num">1</div><div class="step-inner">
+              <div class="step-title">격자 번역</div>
+              <div class="step-body">정수점 수열 <span data-tex="f(k)"></span>에서 두 칸 건너 부호가 바뀌려면 — 그 사이 정수점이 0을 밟아야 한다 (완충)</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">2</div><div class="step-inner">
+              <div class="step-title">근 배치 확정</div>
+              <div class="step-body">생존 패턴: 근 <span data-tex="0,\,1"></span>(정수) + 내부 근 <span data-tex="s\in(-1,0)"></span>. <span data-tex="f'(\pm\tfrac14)<0"></span>이 극값 사이 구간을 <span data-tex="(-1,1)"></span>로 고정</div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">3</div><div class="step-inner">
+              <div class="step-title">등식으로 s 결정</div>
+              <div class="step-body"><span data-tex="f=x(x-1)(x-s)"></span>에 <span data-tex="f'(-\tfrac14)=-\tfrac14"></span> ⇒ <span data-tex="24s=-15,\ s=-\tfrac58"></span> ⇒ <span data-tex="f(8)=8\cdot7\cdot\tfrac{69}{8}=\boxed{483}"></span></div></div></div>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-grid" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">위반 형태(빨강 점멸)에서 근이 이동해 합법 배치로 — 정수점 부호: <span style="color:#2E9E6B;">＋</span> / <span style="color:#E84855;">−</span> / <span style="color:#E8A838;">0</span></div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">483</div>
+        <div class="method-tags"><div class="method-tag">사잇값 정리의 부정형</div><div class="method-tag">정수 격자 완충</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S9. 문항5 — 2024 미적 29 ════════ -->
+<section id="s-p5">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span>수열의 극한·급수</span><span class="sep">/</span><span class="current">2024 수능 미적분 29번</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★☆</div><div class="page-badge">9 / 13</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>수열의 극한과 급수</div>
+      <h2>급수의 곱이<br>곱의 급수가<br>되는 순간</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">CONDITIONS</div>
+      <ul class="meta-list">
+        <li><span data-tex="\sum a_nb_n=\left(\sum a_n\right)\!\left(\sum b_n\right)"></span></li>
+        <li><span data-tex="3\sum|a_{2n}|=7\sum|a_{3n}|"></span></li>
+        <li><span data-tex="\sum\frac{b_{2n-1}+b_{3n+1}}{b_n}=S,\ 120S=?"></span></li>
+      </ul>
+      <div class="section-label">PITFALLS</div>
+      <ul class="meta-list">
+        <li><span data-tex="r=\tfrac12"></span> 기각 누락 (분모 0)</li>
+        <li><span data-tex="b_{3n+1}/b_n=s^{2n+1}"></span> 지수 착오</li>
+      </ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>162</p>
+        <div class="sub">r = −½, s = ¼, S = 27/20</div></div>
+    </div>
+    <div class="content">
+      <div class="content-cols">
+        <div class="col-stack">
+          <div class="prob-box compact">
+            <div class="tag">PROBLEM — 2024학년도 수능 미적분 29 [4점]</div>
+            <p>첫째항과 공비가 모두 0이 아닌 두 등비수열 $\{a_n\},\{b_n\}$이 $\displaystyle\sum_{n=1}^{\infty}a_nb_n=\Big(\sum_{n=1}^{\infty}a_n\Big)\!\Big(\sum_{n=1}^{\infty}b_n\Big)$, $\ 3\sum_{n=1}^{\infty}|a_{2n}|=7\sum_{n=1}^{\infty}|a_{3n}|$ 을 만족시킨다. $\displaystyle\sum_{n=1}^{\infty}\frac{b_{2n-1}+b_{3n+1}}{b_n}=S$일 때 $120S$의 값을 구하시오.</p>
+          </div>
+          <div class="path-row">
+            <div class="path-card best">
+              <div class="pc-name">A · 공비 방정식 직행</div>
+              <div class="pc-idea">곱 조건 ⇔ <span data-tex="r+s=2rs"></span>. 절댓값 조건 ⇔ <span data-tex="4t^2+4t-3=0"></span> (<span data-tex="t=|r|"></span>) ⇒ <span data-tex="t=\tfrac12"></span></div>
+              <div class="pc-meta"><span>방정식 2개</span><span>5분 컷</span></div>
+            </div>
+            <div class="path-card alt">
+              <div class="pc-name">B · 부분급수 구조</div>
+              <div class="pc-idea">짝수항·3배수항 급수를 "원급수에서 갈라낸 등비"로 — 분해 비율로 같은 방정식, 검산 루트 풍부</div>
+              <div class="pc-meta"><span>검산용</span><span>개념 강화</span></div>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step fragment"><div class="step-num">1</div><div class="step-inner">
+              <div class="step-title">곱 조건의 정체</div>
+              <div class="step-body"><span data-tex="\frac{ab}{1-rs}=\frac{a}{1-r}\cdot\frac{b}{1-s}\iff (1-r)(1-s)=1-rs\iff r+s=2rs"></span></div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">2</div><div class="step-inner">
+              <div class="step-title">공비 확정</div>
+              <div class="step-body"><span data-tex="t=|r|=\tfrac12"></span>; <span data-tex="r=\tfrac12"></span>이면 <span data-tex="s"></span> 분모 0 → <span data-tex="r=-\tfrac12,\ s=\tfrac14"></span></div></div></div>
+            <div class="step-line fragment"></div>
+            <div class="step fragment"><div class="step-num">3</div><div class="step-inner">
+              <div class="step-title">목표 급수 분해</div>
+              <div class="step-body"><span data-tex="S=\sum s^{n-1}+\sum s^{2n+1}=\frac{1}{1-s}+\frac{s^3}{1-s^2}=\frac43+\frac1{60}=\frac{27}{20}\Rightarrow 120S=\boxed{162}"></span></div></div></div>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-series" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">부분합의 수렴 — aₙ(파랑, r=−½ 진동 수렴)과 bₙ(주황, s=¼ 단조 수렴)</div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">162</div>
+        <div class="method-tags"><div class="method-tag">경로 A · 공비 방정식</div><div class="method-tag">경로 B · 부분급수</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S10. 문항6 — 2024 미적 30 접선 스위프 ════════ -->
+<section id="s-p6">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span>여러 가지 미분법</span><span class="sep">/</span><span class="current">2024 수능 미적분 30번 — 접선 스위프</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★ INTERACTIVE</div><div class="page-badge">10 / 13</div></div>
+  </div>
+  <div class="slide-body" style="grid-template-columns: 330px 1fr;">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>여러 가지 미분법</div>
+      <h2>접선이<br>곡선을 뚫는<br>여섯 지점</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">PROBLEM</div>
+      <ul class="meta-list">
+        <li><span data-tex="f'(x)=|\sin x|\cos x"></span>, 접선 <span data-tex="y=g(x)"></span></li>
+        <li><span data-tex="h(x)=\int_0^x\{f(t)-g(t)\}dt"></span>가 <span data-tex="x=a"></span>에서 <strong>극대·극소</strong></li>
+        <li><span data-tex="\tfrac{100}{\pi}(a_6-a_2)=?"></span></li>
+      </ul>
+      <div class="section-label">TWO PATHS</div>
+      <ul class="meta-list">
+        <li>A — 극값 ⇔ <span data-tex="f-g"></span> 부호 교체 ⇔ <strong>접선 관통</strong> ⇔ 변곡·꺾임 ★</li>
+        <li>B — 원함수 복원 후 그래프 직접 분석</li>
+      </ul>
+      <div class="section-label">PITFALL</div>
+      <ul class="meta-list"><li>"극소만" 세는 실수 + 꺾임점 x = kπ 누락</li></ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>125</p>
+        <div class="sub">a₆ − a₂ = 2π − ¾π = 5π/4</div></div>
+    </div>
+    <div class="content" style="gap:10px;">
+      <div class="prob-box compact">
+        <div class="tag">PROBLEM — 2024학년도 수능 미적분 30 [4점]</div>
+        <p>실수 전체에서 미분가능한 $f(x)$의 도함수가 $f'(x)=|\sin x|\cos x$이다. 양수 $a$에 대하여 곡선 $y=f(x)$ 위의 점 $(a,f(a))$에서의 접선을 $y=g(x)$라 하자. 함수 $h(x)=\displaystyle\int_0^x\{f(t)-g(t)\}\,dt$가 $x=a$에서 극대 또는 극소가 되도록 하는 모든 양수 $a$를 작은 수부터 크기순으로 나열할 때, $n$번째 수를 $a_n$이라 하자. $\dfrac{100}{\pi}(a_6-a_2)$의 값을 구하시오.</p>
+      </div>
+      <div class="board-wrap" style="flex:1;">
+        <div id="jxg-sweep" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+        <div class="board-cap">점 a가 이동하며 접선을 끈다 — 곡선을 <strong>관통</strong>하는 순간(변곡·꺾임)에 aₙ이 점등</div>
+      </div>
+      <div class="answer-bar" style="margin:0 -40px -20px;">
+        <div class="ans-label">SEQUENCE</div>
+        <div class="ans-value" style="font-size:17px;"><span data-tex="a_n=\tfrac\pi4,\ \tfrac{3\pi}4,\ \pi,\ \tfrac{5\pi}4,\ \tfrac{7\pi}4,\ 2\pi,\dots"></span></div>
+        <div class="method-tags"><div class="method-tag">답 125</div><div class="method-tag">변곡 4 + 꺾임 2 / 주기</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S11. 문항7 — 2022 미적 30 역함수 넓이 ════════ -->
+<section id="s-p7">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span>여러 가지 적분법</span><span class="sep">/</span><span class="current">2022 수능 미적분 30번 — 역함수 넓이 대칭</span></div>
+    <div class="right-tags"><div class="diff-badge">★★★★★</div><div class="page-badge">11 / 13</div></div>
+  </div>
+  <div class="slide-body">
+    <div class="sidebar">
+      <div class="unit-chip"><div class="dot"></div>여러 가지 적분법</div>
+      <h2>부분적분 없이<br>그림 한 장으로</h2>
+      <div class="accent-bar"></div>
+      <div class="section-label">CONDITIONS</div>
+      <ul class="meta-list">
+        <li>(가) <span data-tex="f(1)=1,\ \int_1^2 f=\tfrac54"></span></li>
+        <li>(나) <span data-tex="x\ge1:\ g(2x)=2f(x)"></span> (g는 역함수)</li>
+        <li>목표 <span data-tex="\int_1^8 xf'(x)\,dx"></span></li>
+      </ul>
+      <div class="section-label">TWO PATHS</div>
+      <ul class="meta-list">
+        <li>A — 부분적분 + 치환 전파 (정공법)</li>
+        <li>B — <span data-tex="\int xf'\,dx=\int_1^8 g"></span> 변환 후 <strong>넓이 대칭</strong>만으로 종결 ★</li>
+      </ul>
+      <div class="ans-box"><div class="key-label">ANSWER</div><p>143</p>
+        <div class="sub">∫ = 139/4, p+q = 4+139</div></div>
+    </div>
+    <div class="content">
+      <div class="prob-box compact" style="margin-bottom:6px;">
+        <div class="tag">PROBLEM — 2022학년도 수능 미적분 30 [4점]</div>
+        <p>실수 전체에서 증가하고 미분가능한 $f(x)$가 (가) $f(1)=1,\ \displaystyle\int_1^2 f(x)\,dx=\tfrac54$, (나) $f(x)$의 역함수를 $g(x)$라 할 때 $x\ge1$인 모든 실수 $x$에 대하여 $g(2x)=2f(x)$ 를 만족시킨다. $\displaystyle\int_1^8 xf'(x)\,dx=\tfrac qp$일 때 $p+q$의 값을 구하시오. (단, $p,q$는 서로소인 자연수)</p>
+      </div>
+      <div class="content-cols" style="grid-template-columns: 540px 1fr;">
+        <div class="steps" style="justify-content:center;">
+          <div class="step fragment"><div class="step-num">1</div><div class="step-inner">
+            <div class="step-title">격자점 전파</div>
+            <div class="step-body"><span data-tex="2x=f(2f(x))"></span> ⇒ <span data-tex="f(2)=2,\ f(4)=4,\ f(8)=8"></span> — 곡선이 격자 대각선을 통과</div></div></div>
+          <div class="step-line fragment"></div>
+          <div class="step fragment"><div class="step-num">2</div><div class="step-inner">
+            <div class="step-title">목표를 g의 넓이로</div>
+            <div class="step-body"><span data-tex="y=f(x)"></span> 치환 한 번: <span data-tex="\int_1^8 xf'(x)dx=\int_1^8 g(y)\,dy"></span></div></div></div>
+          <div class="step-line fragment"></div>
+          <div class="step fragment"><div class="step-num">3</div><div class="step-inner">
+            <div class="step-title">넓이 항등식</div>
+            <div class="step-body"><span data-tex="\int_a^b f+\int_{f(a)}^{f(b)}g=bf(b)-af(a)"></span> ⇒ <span data-tex="\int_1^2 g=\tfrac74,\ \int_2^4 f=7"></span></div></div></div>
+          <div class="step-line fragment"></div>
+          <div class="step fragment"><div class="step-num">4</div><div class="step-inner">
+            <div class="step-title">(나)로 환원 · 합산</div>
+            <div class="step-body"><span data-tex="\int_2^8 g=4\int_1^4 f"></span> ⇒ 답 <span data-tex="=\tfrac74+4\left(\tfrac54+7\right)=\tfrac{139}4\Rightarrow\boxed{143}"></span></div></div></div>
+        </div>
+        <div class="board-wrap">
+          <div id="jxg-inv" class="jxgbox" style="width:100%; flex:1; min-height:0;"></div>
+          <div class="board-cap">f(파랑)·g(주황)·y=x(점선) — 단계마다 넓이가 채워지며 직사각형 항등식이 드러난다</div>
+        </div>
+      </div>
+      <div class="answer-bar">
+        <div class="ans-label">ANSWER</div><div class="ans-value">143</div>
+        <div class="method-tags"><div class="method-tag">경로 B · 넓이 대칭 (계산 최소)</div><div class="method-tag">경로 A · 부분적분 (정공법)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S12. 전략 종합 ════════ -->
+<section id="s-strategy">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span class="current">카테고리별 경로 선택 전략</span></div>
+    <div class="right-tags"><div class="diff-badge">STRATEGY</div><div class="page-badge">12 / 13</div></div>
+  </div>
+  <div class="summary-content">
+    <div class="sec-title">시험장에서 어떤 경로를 먼저 탈 것인가</div>
+    <table class="matrix" style="font-size:15.5px;">
+      <tr><th>카테고리</th><th>1차 시도</th><th>검산·보조</th><th>판단 기준</th></tr>
+      <tr class="fragment"><td class="cat">함수의 극한</td><td><strong>구조 논리</strong> (근의 사상)</td><td>케이스 분류</td><td>"모든 실수 α" 류 전칭 조건 → 구조부터 의심</td></tr>
+      <tr class="fragment"><td class="cat">미분 — 조건 추론</td><td><strong>그래프·창문 시각화</strong></td><td>비에타·적분 대칭</td><td>g(t)·개수 함수가 보이면 계단 그래프부터</td></tr>
+      <tr class="fragment"><td class="cat">미분 — 함수방정식</td><td><strong>몫함수 항등식</strong></td><td>평균값 정리 해석</td><td>(x−1) 인수가 보이면 나눠라 — 차수가 떨어진다</td></tr>
+      <tr class="fragment"><td class="cat">급수</td><td><strong>공비 방정식</strong></td><td>부분급수 분해</td><td>절댓값 급수는 |공비|의 거듭제곱 등비로 즉시 환원</td></tr>
+      <tr class="fragment"><td class="cat">미적분 — 미분법</td><td><strong>변곡·꺾임 원리</strong></td><td>원함수 복원</td><td>∫(f−g) 극값 = 접선 관통 — 계산 전에 원리 적용</td></tr>
+      <tr class="fragment"><td class="cat">미적분 — 적분법</td><td><strong>역함수 넓이 대칭</strong></td><td>부분적분 정공법</td><td>역함수 + 정적분 조합은 무조건 y=x 그림 먼저</td></tr>
+    </table>
+    <div class="next-bar">
+      <div class="next-label">PRINCIPLE</div>
+      <div class="next-text">두 경로로 푼 문제만 "내 것"이다 — 1차 경로로 답, 2차 경로로 검산</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ S13. 마무리 ════════ -->
+<section id="s-end" data-background-color="#F4F6FB">
+  <div class="topbar">
+    <div class="breadcrumb"><span>해석학</span><span class="sep">/</span><span class="current">정리</span></div>
+    <div class="right-tags"><div class="page-badge">13 / 13</div></div>
+  </div>
+  <div class="summary-content">
+    <div class="sec-title">오늘 수업 정리</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; flex:1;">
+      <div class="trend-card" style="border-top-color:var(--primary);">
+        <div class="tc-year">01 · STRUCTURE</div><div class="tc-title">킬러는 위치를 바꾼다</div>
+        <div class="tc-body">22번 고정이던 해석학 킬러가 2025부터 21번으로 이동. 번호가 아니라 <strong>구조(전칭 조건·개수 함수·자기참조)</strong>로 식별하라.</div>
+      </div>
+      <div class="trend-card" style="border-top-color:var(--secondary);">
+        <div class="tc-year">02 · MULTI-PATH</div><div class="tc-title">경로 2개 = 검산 1회 무료</div>
+        <div class="tc-body">7문항 전부 독립 경로 2개 이상 존재. 빠른 경로로 답을 내고, 다른 경로의 중간 결과(근 위치·적분값)로 교차 검증.</div>
+      </div>
+      <div class="trend-card" style="border-top-color:var(--gold);">
+        <div class="tc-year">03 · VISUAL FIRST</div><div class="tc-title">그림이 케이스를 줄인다</div>
+        <div class="tc-body">창문 슬라이딩·정수 격자·y=x 대칭 — 시각화가 케이스를 5개→2개로 압축한 뒤 대수가 마무리한다.</div>
+      </div>
+      <div class="trend-card" style="border-top-color:var(--accent);">
+        <div class="tc-year">04 · SOURCE</div><div class="tc-title">자료 출처</div>
+        <div class="tc-body">평가원 원본 PDF + EBSi 공식 해설로 전 문항 정답 검증 완료. 원본: 수학자료/기출문제/, 분석: 개념위키/해석학/.</div>
+      </div>
+    </div>
+    <div class="next-bar">
+      <div class="next-label">NEXT</div>
+      <div class="next-text">다음 차시: 6월·9월 모평 준킬러 변형 — 같은 구조, 다른 가면</div>
+    </div>
+  </div>
+</section>
+
+</div><!-- .slides -->
+</div><!-- .reveal -->
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.9.1/distrib/jsxgraphcore.js"></script>
+<script src="../../80-파이프라인/assets/js/pantarhei-anim.js"></script>
+<script src="./수업과평가_해석학_기출다중풀이_20260612.scenes.js"></script>
+</body>
+</html>

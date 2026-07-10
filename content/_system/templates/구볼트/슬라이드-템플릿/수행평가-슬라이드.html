@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}} — 수행평가</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+@font-face {
+  font-family: 'GGNyeonche';
+  src: url('../../80-파이프라인/assets/fonts/GGNyeonche-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'GGNyeonche';
+  src: url('../../80-파이프라인/assets/fonts/GGNyeonche-Bold.woff2') format('woff2');
+  font-weight: 700;
+}
+
+:root {
+  --color-primary:   #1B3A6B;
+  --color-secondary: #2E86AB;
+  --color-accent:    #E84855;
+  --color-base:      #FAFAFA;
+  --color-text:      #1A1A2E;
+  --font-ko: 'GGNyeonche', 'Apple SD Gothic Neo', sans-serif;
+  --font-en: 'Inter', sans-serif;
+}
+
+.reveal {
+  font-family: var(--font-ko);
+  font-size: 34px;
+  color: var(--color-text);
+  background: var(--color-base);
+}
+
+.reveal .slides section { text-align: left; padding: 0 60px; }
+
+.reveal h1, .reveal h2, .reveal h3 {
+  font-family: var(--font-ko);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: none;
+  border-bottom: 3px solid var(--color-primary);
+  padding-bottom: 0.2em;
+  margin-bottom: 0.4em;
+}
+.reveal h1 { font-size: 1.5em; }
+.reveal h2 { font-size: 1.2em; }
+
+/* 수행평가 전용: 채점 기준표 스타일 */
+.rubric-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78em;
+  margin: 0.5em 0;
+}
+.rubric-table th {
+  background: var(--color-primary);
+  color: var(--color-base);
+  padding: 0.4em 0.6em;
+  text-align: center;
+}
+.rubric-table td {
+  border: 1px solid #ccc;
+  padding: 0.3em 0.6em;
+  vertical-align: top;
+}
+.rubric-table tr:nth-child(even) td { background: rgba(27,58,107,0.04); }
+
+.score-badge {
+  display: inline-block;
+  background: var(--color-accent);
+  color: white;
+  padding: 0.1em 0.5em;
+  border-radius: 4px;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+.box-rubric {
+  border: 2px solid var(--color-secondary);
+  padding: 0.6em 1em;
+  margin: 0.4em 0;
+  border-radius: 6px;
+}
+.box-warn {
+  border-left: 5px solid var(--color-accent);
+  background: rgba(232,72,85,0.07);
+  padding: 0.5em 1em;
+  font-size: 0.85em;
+}
+
+.katex { font-size: 1.0em; }
+.katex-display { margin: 0.6em 0; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 표지 -->
+<section data-background-color="#1B3A6B">
+  <h1 style="color:#FAFAFA;border-color:#FAFAFA;">{{SUBJECT}} 수행평가</h1>
+  <p style="color:rgba(250,250,250,0.85);font-size:1em;">{{UNIT}} — {{ASSESSMENT_TYPE}}</p>
+  <p style="color:rgba(250,250,250,0.7);font-size:0.75em;margin-top:2em;">
+    {{GRADE}} | {{DATE}} | 배점: {{TOTAL_SCORE}}점
+  </p>
+</section>
+
+<!-- 수행평가 안내 -->
+<section>
+  <h2>수행평가 안내</h2>
+  <table class="rubric-table">
+    <tr>
+      <th>항목</th><th>내용</th>
+    </tr>
+    <tr><td>평가 일시</td><td>{{DATE}}</td></tr>
+    <tr><td>평가 유형</td><td>{{ASSESSMENT_TYPE}}</td></tr>
+    <tr><td>배점</td><td>{{TOTAL_SCORE}}점</td></tr>
+    <tr><td>평가 범위</td><td>{{SCOPE}}</td></tr>
+    <tr><td>유의 사항</td><td>{{NOTES}}</td></tr>
+  </table>
+</section>
+
+<!-- 채점 기준 -->
+<section>
+  <h2>채점 기준</h2>
+  <table class="rubric-table">
+    <tr>
+      <th>평가 요소</th>
+      <th>배점</th>
+      <th>상</th>
+      <th>중</th>
+      <th>하</th>
+    </tr>
+    <tr>
+      <td>{{CRITERION_1}}</td>
+      <td style="text-align:center;">{{SCORE_1}}점</td>
+      <td>{{SCORE_1_HIGH}}</td>
+      <td>{{SCORE_1_MID}}</td>
+      <td>{{SCORE_1_LOW}}</td>
+    </tr>
+    <tr>
+      <td>{{CRITERION_2}}</td>
+      <td style="text-align:center;">{{SCORE_2}}점</td>
+      <td>{{SCORE_2_HIGH}}</td>
+      <td>{{SCORE_2_MID}}</td>
+      <td>{{SCORE_2_LOW}}</td>
+    </tr>
+    <tr>
+      <td>{{CRITERION_3}}</td>
+      <td style="text-align:center;">{{SCORE_3}}점</td>
+      <td>{{SCORE_3_HIGH}}</td>
+      <td>{{SCORE_3_MID}}</td>
+      <td>{{SCORE_3_LOW}}</td>
+    </tr>
+  </table>
+</section>
+
+<!-- 문제 -->
+<section>
+  <h2>문제 <span class="score-badge">{{PROBLEM_SCORE}}점</span></h2>
+  <div class="box-rubric">
+    {{PROBLEM_STATEMENT}}
+  </div>
+  <p class="fragment">$${{PROBLEM_FORMULA}}$$</p>
+  <div class="box-warn fragment">
+    ⚠ {{WARNING}}
+  </div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+<script>
+Reveal.initialize({
+  hash: true, width: 1920, height: 1080,
+  transition: 'fade', slideNumber: 'c/t',
+  pdfMaxPagesPerSlide: 1, pdfSeparateFragments: false
+});
+document.addEventListener("DOMContentLoaded", function() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>
